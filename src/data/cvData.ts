@@ -101,6 +101,18 @@ export interface CvData {
   socials: SocialLink[];
 }
 
+export function withBasePath(assetPath: string): string {
+  if (!assetPath) return assetPath;
+  if (/^https?:\/\//i.test(assetPath) || assetPath.startsWith("data:")) {
+    return assetPath;
+  }
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  if (!basePath || assetPath.startsWith(basePath)) {
+    return assetPath;
+  }
+  return `${basePath}${assetPath.startsWith("/") ? assetPath : `/${assetPath}`}`;
+}
+
 /**
  * ============================================================================
  * PUSAT DATA CV DIGITAL - SYAIFULLAH ASSHADIQ

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderKanban, ExternalLink, Eye, X, Layers } from "lucide-react";
-import { cvData, ProjectCategory, ProjectItem } from "@/data/cvData";
+import { cvData, ProjectCategory, ProjectItem, withBasePath } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
 
 const categories: ProjectCategory[] = [
@@ -82,7 +82,7 @@ export function PortfolioSection() {
                 {project.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={project.image}
+                    src={withBasePath(project.image)}
                     alt={project.title}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />

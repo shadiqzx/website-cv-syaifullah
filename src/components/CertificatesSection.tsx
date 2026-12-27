@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, ExternalLink, ShieldCheck, X } from "lucide-react";
-import { cvData, CertificateCategory, CertificateItem } from "@/data/cvData";
+import { cvData, CertificateCategory, CertificateItem, withBasePath } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
 
 const certCategories: CertificateCategory[] = [
@@ -172,7 +172,7 @@ export function CertificatesSection() {
               {selectedCert.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={selectedCert.image}
+                  src={withBasePath(selectedCert.image)}
                   alt={selectedCert.title}
                   className="mt-4 max-h-72 w-full rounded-2xl border border-white/10 object-contain bg-[#0b1620]"
                 />

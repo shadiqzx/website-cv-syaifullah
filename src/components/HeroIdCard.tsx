@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { RotateCw, MapPin, Sparkles, Mail, Phone, CheckCircle2 } from "lucide-react";
-import { cvData } from "@/data/cvData";
+import { cvData, withBasePath } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
 
 /**
@@ -65,7 +65,7 @@ export function HeroIdCard() {
                     {hasAvatar ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
-                        src={profile.avatarImage}
+                        src={withBasePath(profile.avatarImage)}
                         alt={profile.fullName}
                         onError={() => setImgError(true)}
                         className="h-full w-full object-cover"
