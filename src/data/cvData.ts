@@ -50,15 +50,18 @@ export interface ProjectItem {
 
 export type CertificateCategory =
   | "Semua"
-  | "Desain & Media"
-  | "Teknologi / IT"
-  | "Prestasi";
+  | "AI & Automation"
+  | "Cyber Security"
+  | "Prestasi & Kampus"
+  | "Desain & Media";
 
 export interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
   year: string;
+  date?: string;
+  certificateId?: string;
   category: Exclude<CertificateCategory, "Semua">;
   description: string;
   credentialUrl?: string;
@@ -336,38 +339,102 @@ export const cvData: CvData = {
   ],
 
   // ==========================================================================
-  // SLOT SERTIFIKAT & PRESTASI (Siap menampung banyak sertifikat kamu)
+  // SERTIFIKAT & PRESTASI (Diurutkan dari terbaru)
   // ==========================================================================
   certificates: [
     {
-      id: "cert-slot-1",
-      title: "Slot Sertifikat #1 — Kompetensi / Desain",
-      issuer: "Nama Penyelenggara / Lembaga",
-      year: "2024",
-      category: "Desain & Media",
+      id: "cert-uipath-ioh-2026",
+      title: "Automation Webinar: UiPath x IOH",
+      issuer: "UiPath x Indosat Ooredoo Hutchison & ONE Indonesia",
+      year: "2026",
+      date: "24 September 2026",
+      certificateId: "19861/ONE-WEBINAR-SERTIF/IX/2026",
+      category: "AI & Automation",
       description:
-        "Ruang ini disiapkan untuk daftar sertifikat pelatihan desain grafis, multimedia, atau konten kreatif yang kamu miliki.",
-      isTemplate: true,
+        "Partisipasi aktif dalam Automation Webinar bersama UiPath, Indosat Ooredoo Hutchison (IOH), drife, dan Orbit Nasional Edukasi (ONE Indonesia).",
+      image: "/images/certificates/uipath-ioh-automation-2026.jpg",
     },
     {
-      id: "cert-slot-2",
-      title: "Slot Sertifikat #2 — Keahlian Teknologi / TKJ",
-      issuer: "Nama Penyelenggara / Sekolah / Kampus",
-      year: "2023",
-      category: "Teknologi / IT",
+      id: "cert-digistar-telkom-2026",
+      title: "Digistar Talk UNAIR: Introduction to Artificial Intelligence & Google Colab",
+      issuer: "PT Telkom Indonesia (Persero) Tbk & Universitas Airlangga",
+      year: "2026",
+      date: "16 Mei 2026",
+      certificateId: "1223/CC-UNAIR/DIGICLUB/V/2026",
+      category: "AI & Automation",
       description:
-        "Ruang ini disiapkan untuk sertifikat kompetensi TKJ, seminar IT, atau pelatihan pemrograman & jaringan.",
-      isTemplate: true,
+        "Peserta Digistar Talk Universitas Airlangga dengan tema 'Introduction to Artificial Intelligence: Basics and Google Colab Understanding the Exploring'.",
+      image: "/images/certificates/digistar-telkom-ai-2026.jpg",
     },
     {
-      id: "cert-slot-3",
-      title: "Slot Prestasi #3 — Penghargaan / Lomba",
-      issuer: "Nama Ajang / Institusi",
-      year: "2023",
-      category: "Prestasi",
+      id: "cert-merdeka-siber-ai-vuln-2026",
+      title: "From Scan to Exploit — AI-Assisted Risk Based Vulnerability Pipeline",
+      issuer: "Merdeka Siber",
+      year: "2026",
+      date: "03 Mei 2026",
+      certificateId: "MS-WBRB0501-2026-022",
+      category: "Cyber Security",
       description:
-        "Ruang ini disiapkan untuk piagam penghargaan, kejuaraan lomba desain/IT, atau prestasi akademik dan non-akademik.",
-      isTemplate: true,
+        "Peserta sharing session keamanan siber mengenai pipeline penilaian kerentanan berbasis risiko dengan dukungan kecerdasan buatan.",
+      image: "/images/certificates/merdeka-siber-ai-vuln-2026.jpg",
+    },
+    {
+      id: "cert-idn-n8n-2026",
+      title: "Webinar: Belajar Membuat AI Assistant dengan N8N",
+      issuer: "ID-Networkers (IDN.ID)",
+      year: "2026",
+      date: "23 April 2026",
+      category: "AI & Automation",
+      description:
+        "Peserta webinar praktik membangun AI Assistant dan otomasi workflow menggunakan N8N bersama ID-Networkers.",
+      image: "/images/certificates/idn-n8n-ai-assistant-2026.jpg",
+    },
+    {
+      id: "cert-merdeka-siber-bugbounty-2026",
+      title: "Metodologi Bug Bounty: From Recon to Real Target",
+      issuer: "Merdeka Siber",
+      year: "2026",
+      date: "29 Maret 2026",
+      certificateId: "MS-WBRB0304-2025-142",
+      category: "Cyber Security",
+      description:
+        "Peserta sharing session keamanan siber yang membahas metodologi bug bounty mulai dari tahap reconnaissance hingga pengujian target nyata.",
+      image: "/images/certificates/merdeka-siber-bug-bounty-2026.jpg",
+    },
+    {
+      id: "cert-stmik-pkkmb-2025",
+      title: "Pengenalan Kehidupan Kampus Bagi Mahasiswa Baru (PKKMB)",
+      issuer: "STMIK Pranata Indonesia",
+      year: "2025",
+      date: "20 September 2025",
+      certificateId: "251096040021",
+      category: "Prestasi & Kampus",
+      description:
+        "Sertifikat resmi peserta pembekalan mahasiswa baru Tahun Akademik 2025/2026 Ganjil di STMIK Pranata Indonesia, Bekasi.",
+      image: "/images/certificates/stmik-pkkmb-2025.jpg",
+    },
+    {
+      id: "cert-iq-test-2025",
+      title: "IQ Test Certificate — Cognitive Performance (Score: 112)",
+      issuer: "Cognitive Performance Assessment",
+      year: "2025",
+      date: "15 April 2025",
+      certificateId: "IQ25-4A7B-9C3D-EF61",
+      category: "Prestasi & Kampus",
+      description:
+        "Sertifikat penyelesaian uji kemampuan kognitif dengan capaian skor IQ 112.",
+      image: "/images/certificates/iq-test-score-112-2025.jpg",
+    },
+    {
+      id: "cert-beiuc-bootcamp-2025",
+      title: "Zillenials Rawalumbu Bootcamp: Adventure of Faith",
+      issuer: "Bekasi Islamic Youth Community (BeIUC Rawalumbu)",
+      year: "2025",
+      date: "18–19 Januari 2025",
+      category: "Prestasi & Kampus",
+      description:
+        "Sertifikat penghargaan atas partisipasi sebagai peserta dalam kegiatan bootcamp kepemudaan di Megamendung, Bogor.",
+      image: "/images/certificates/beiuc-zillenials-bootcamp-2025.jpg",
     },
   ],
 
