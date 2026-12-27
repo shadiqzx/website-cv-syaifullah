@@ -76,11 +76,20 @@ export interface SocialLink {
   isPlaceholder?: boolean;
 }
 
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  caption: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
 export interface CvData {
   profile: {
     brandMark: string;
     fullName: string;
     shortName: string;
+    nickname: string;
     role: string;
     subRoles: string[];
     tagline: string;
@@ -92,8 +101,10 @@ export interface CvData {
     whatsappUrl: string;
     email: string;
     avatarImage: string;
+    outdoorPortraitImage: string;
   };
   highlights: { label: string; value: string; detail: string }[];
+  galleryPhotos: GalleryPhoto[];
   experiences: ExperienceItem[];
   educations: EducationItem[];
   skills: SkillItem[];
@@ -134,17 +145,20 @@ export const cvData: CvData = {
     brandMark: "SA.",
     fullName: "Syaifullah Asshadiq",
     shortName: "Syaifullah",
-    role: "Content Media Specialist & Graphic Designer",
+    nickname: "Bang Ipul / Shadiqzx",
+    role: "Content Media Specialist, Graphic Designer & Full-Stack IT",
     subRoles: [
       "Spesialis Konten Media",
       "Desainer Grafis",
-      "Mahasiswa Teknik Informatika",
+      "S1 Teknik Informatika",
+      "Kreator YouTube (Shadiqzx)",
     ],
     tagline:
-      "Mengubah ide visual menjadi konten media cetak dan digital yang berkarakter, didukung latar belakang teknologi informatika.",
+      "Menggabungkan kepekaan desain grafis, pengalaman produksi konten media sejak 2017, dan pengembangan sistem web/IoT sebagai mahasiswa S1 Teknik Informatika.",
     aboutParagraphs: [
-      "Saya adalah seorang Desainer Grafis dan Spesialis Konten Media yang percaya diri, bersemangat, dan kreatif dengan pengalaman menangani kebutuhan media cetak maupun digital.",
-      "Berawal dari pendidikan kejuruan Teknik Komputer dan Jaringan (TKJ) hingga kini menempuh studi Teknik Informatika di STMIK Pranata Indonesia, saya terbiasa memadukan estetika visual dengan pendekatan teknis yang terstruktur.",
+      "Saya Syaifullah Asshadiq (akrab disapa Bang Ipul atau dikenal secara online sebagai Shadiqzx) — seorang Desainer Grafis, Spesialis Konten Media, sekaligus mahasiswa S1 Teknik Informatika di STMIK Pranata Indonesia.",
+      "Berbekal pengalaman profesional di CV. Darusyifa Internasional untuk media cetak maupun digital serta perjalanan sebagai konten kreator YouTube sejak 2017 (1,15K+ subscriber & 92K+ tayangan), saya terbiasa memadukan storytelling visual dengan eksekusi teknis—mulai dari tutorial pemrograman & SQL hingga proyek web Laravel + IoT ESP32 (E-KASRT).",
+      "Di luar dunia kreatif dan teknologi, saya juga aktif berolahraga basket dan bersepeda (termasuk dokumentasi Kejurnas 2022) yang membentuk disiplin dan kerja sama tim.",
     ],
     locationPublic: "Kota Bekasi, Jawa Barat, Indonesia",
     fullAddressForPrint:
@@ -153,25 +167,49 @@ export const cvData: CvData = {
     phoneDisplay: "+62 858 1073 4801",
     whatsappUrl: "https://wa.me/6285810734801",
     email: "blackshadiqo@gmail.com",
-    // Taruh foto kamu di public/images/profile.jpg lalu ubah nilai di bawah menjadi "/images/profile.jpg"
-    avatarImage: "",
+    avatarImage: "/images/social/profile-formal.jpg",
+    outdoorPortraitImage: "/images/social/portrait-outdoor.webp",
   },
 
   highlights: [
     {
       label: "Pengalaman Industri",
       value: "2023 – 2024",
-      detail: "CV. Darusyifa Internasional",
+      detail: "Content Media & Desain — CV. Darusyifa Internasional",
     },
     {
-      label: "Fokus Karya",
-      value: "Cetak & Digital",
-      detail: "Konten Media & Desain Visual",
+      label: "Kreator Digital",
+      value: "1.15K+ Subs",
+      detail: "46 Video & 92K+ Views di YouTube Shadiqzx",
     },
     {
-      label: "Latar Akademik",
-      value: "TKJ + TI",
-      detail: "Kreativitas & Teknologi",
+      label: "Latar Teknologi",
+      value: "S1 TI + TKJ",
+      detail: "Web Laravel, IoT ESP32, Next.js & Jaringan",
+    },
+  ],
+
+  galleryPhotos: [
+    {
+      id: "photo-portrait",
+      src: "/images/social/portrait-outdoor.webp",
+      caption: "Potret Santai — Bekasi",
+      sourceLabel: "Instagram @poelnextdoor",
+      sourceUrl: "https://www.instagram.com/poelnextdoor/p/DJ9LQsRywbb/",
+    },
+    {
+      id: "photo-mountain-nature",
+      src: "/images/social/mountain-nature.webp",
+      caption: "Eksplorasi Alam & Perjalanan",
+      sourceLabel: "Instagram @poelnextdoor",
+      sourceUrl: "https://www.instagram.com/poelnextdoor/p/DGTgWYfTq7C/",
+    },
+    {
+      id: "photo-mountain-team",
+      src: "/images/social/mountain-team.webp",
+      caption: "Kebersamaan & Komunitas",
+      sourceLabel: "Instagram @poelnextdoor",
+      sourceUrl: "https://www.instagram.com/poelnextdoor/p/CutdtFUrQGg/",
     },
   ],
 
@@ -180,14 +218,13 @@ export const cvData: CvData = {
       id: "exp-media-specialist",
       role: "Spesialis Konten Media",
       company: "CV. Darusyifa Internasional",
-      period: "2023 – 2024",
+      period: "Juni 2023 – 2024",
       type: "Full-Time",
       summary:
         "Merencanakan dan memproduksi materi konten media untuk kebutuhan komunikasi visual perusahaan di ranah digital maupun cetak.",
       highlights: [
         "Mengelola produksi visual konten media agar selaras dengan identitas brand perusahaan.",
         "Menyiapkan materi visual publikasi untuk berbagai kanal media digital dan cetak.",
-        "Slot terbuka: tambahkan pencapaian terukur atau proyek unggulan kamu selama bertugas.",
       ],
       tags: ["Konten Media", "Produksi Visual", "Media Digital"],
     },
@@ -195,16 +232,29 @@ export const cvData: CvData = {
       id: "exp-graphic-designer",
       role: "Desainer Grafis",
       company: "CV. Darusyifa Internasional",
-      period: "2023 – 2024",
+      period: "Juni 2023 – 2024",
       type: "Full-Time",
       summary:
         "Merancang aset desain grafis dan melakukan penyuntingan foto profesional untuk materi promosi cetak maupun digital.",
       highlights: [
         "Mendesain materi visual promosi cetak dan digital dengan komposisi yang rapi dan menarik.",
         "Melakukan retouching serta penyuntingan foto untuk menjaga kualitas aset visual.",
-        "Slot terbuka: tambahkan jenis desain spesifik (kemasan, banner, katalog, atau feed).",
       ],
       tags: ["Desain Grafis", "Editing Foto", "Media Cetak"],
+    },
+    {
+      id: "exp-youtube-creator",
+      role: "Content Creator & Video Producer",
+      company: "YouTube Channel Shadiqzx",
+      period: "2017 – Sekarang",
+      type: "Personal Brand",
+      summary:
+        "Memproduksi 46+ konten video mulai dari showcase kreatif, short movie, hingga tutorial pemrograman & dokumentasi proyek Teknik Informatika dengan total 92.000+ tayangan.",
+      highlights: [
+        "Mengembangkan channel hingga 1.150+ subscriber dan 92.130+ total tayangan organik.",
+        "Membuat tutorial teknis (Visual Basic & SQL Server, demo E-KASRT Laravel) serta video dokumentasi kuliah (KPL PT TVRI & PT INTI Bandung).",
+      ],
+      tags: ["YouTube", "Video Editing", "Storytelling", "Tutorial IT"],
     },
   ],
 
@@ -212,11 +262,11 @@ export const cvData: CvData = {
     {
       id: "edu-stmik",
       institution: "STMIK Pranata Indonesia",
-      major: "Teknik Informatika",
-      period: "2024 – Sekarang",
+      major: "S1 Teknik Informatika",
+      period: "September 2024 – Sekarang",
       status: "Mahasiswa Aktif (Angkatan 2024/2025)",
       notes:
-        "Mengembangkan fondasi rekayasa perangkat lunak, pemrograman web, dan sistem informasi untuk melengkapi keahlian di bidang desain dan media digital.",
+        "Mendalami rekayasa perangkat lunak, pemrograman web (Laravel & Next.js), basis data SQL/MySQL, serta integrasi perangkat IoT.",
     },
     {
       id: "edu-smk",
@@ -226,6 +276,14 @@ export const cvData: CvData = {
       status: "Lulus",
       notes:
         "Mempelajari dasar infrastruktur komputer, konfigurasi jaringan, perangkat keras, dan pemecahan masalah teknis.",
+    },
+    {
+      id: "edu-smp",
+      institution: "SMP Negeri 16 Bekasi",
+      major: "Sekolah Menengah Pertama",
+      period: "Alumni",
+      status: "Lulus",
+      notes: "Pendidikan menengah pertama di Kota Bekasi.",
     },
   ],
 
@@ -238,11 +296,11 @@ export const cvData: CvData = {
         "Perancangan visual komunikasi untuk kebutuhan media cetak maupun konten digital.",
     },
     {
-      name: "Editing Foto",
+      name: "Editing Foto & Konten Video",
       level: "Mahir",
       category: "Kreatif & Media",
       description:
-        "Retouching, penyesuaian warna, manipulasi visual, dan optimasi aset gambar.",
+        "Retouching foto, penyesuaian warna, serta produksi & pengeditan video untuk YouTube dan media sosial.",
     },
     {
       name: "Produksi Konten Media",
@@ -252,87 +310,98 @@ export const cvData: CvData = {
         "Penyusunan konsep hingga eksekusi materi konten yang konsisten dengan identitas brand.",
     },
     {
-      name: "Teknik Komputer & Jaringan (TKJ)",
+      name: "Web & Full-Stack Development",
       level: "Menengah",
       category: "Teknologi & IT",
       description:
-        "Pemahaman dasar perangkat keras, sistem komputer, dan konfigurasi jaringan.",
+        "Membangun aplikasi web menggunakan Laravel/PHP, MySQL, Next.js, TypeScript, dan Tailwind CSS.",
     },
     {
-      name: "Teknik Informatika & Web",
+      name: "IoT, Jaringan (TKJ) & Desktop",
       level: "Menengah",
       category: "Teknologi & IT",
       description:
-        "Pengembangan dasar aplikasi & web modern sejalan dengan studi Teknik Informatika.",
+        "Integrasi mikrokontroler ESP32 RFID (Web Serial), Visual Basic + SQL, serta dasar jaringan komputer.",
     },
     {
       name: "Bahasa Indonesia",
       level: "Aktif",
       category: "Bahasa",
-      description: "Komunikasi lisan dan tulisan profesional untuk kebutuhan kerja dan kolaborasi.",
+      description:
+        "Komunikasi lisan dan tulisan profesional untuk kebutuhan kerja, presentasi, dan pembuatan konten.",
     },
     {
       name: "Bahasa Inggris",
       level: "Menengah–Lanjut",
       category: "Bahasa",
-      description: "Membaca dokumentasi teknis, komunikasi profesional, dan referensi desain global.",
+      description:
+        "Membaca dokumentasi teknis, komunikasi profesional, dan referensi desain/teknologi global.",
     },
   ],
 
-  // Tambahkan software yang biasa kamu pakai di sini (contoh: "Adobe Photoshop", "CorelDRAW", "Canva", "CapCut", dll.)
   toolsPendingNote:
-    "Slot tools/software siap diisi (misal: Photoshop, Illustrator, Canva, Premiere/CapCut, Figma).",
-  tools: [] as string[],
+    "Tools terverifikasi dari proyek GitHub & konten IT:",
+  tools: [
+    "Laravel 11 & PHP",
+    "MySQL",
+    "Next.js & TypeScript",
+    "Three.js & Tailwind CSS",
+    "ESP32 RFID / Arduino C++",
+    "Visual Basic & SQL Server",
+    "Git & GitHub Actions",
+    "YouTube Content Production",
+  ],
 
   // ==========================================================================
-  // SLOT PORTOFOLIO KARYA (Siap diganti dengan proyek aslimu)
+  // PORTOFOLIO KARYA NYATA (GitHub, YouTube & Slot Karya Desain)
   // ==========================================================================
   projects: [
     {
-      id: "proj-slot-1",
-      title: "Slot Karya #1 — Kampanye Konten Digital",
-      category: "Konten Media",
-      year: "2024",
-      clientOrContext: "Template Portofolio • Siap Diisi",
-      summary:
-        "Slot ini disiapkan untuk menampilkan proyek konten media sosial, carousel edukasi, atau kampanye digital yang pernah kamu tangani.",
-      tools: ["Konten Media", "Desain Visual"],
-      accentColor: "#F2B705",
-      isTemplate: true,
-    },
-    {
-      id: "proj-slot-2",
-      title: "Slot Karya #2 — Desain Media Cetak & Branding",
-      category: "Desain Grafis",
-      year: "2024",
-      clientOrContext: "Template Portofolio • Siap Diisi",
-      summary:
-        "Slot ini disiapkan untuk menampilkan desain poster, brosur, kemasan produk, banner, atau materi cetak lainnya.",
-      tools: ["Desain Grafis", "Layout Cetak"],
-      accentColor: "#2DD4BF",
-      isTemplate: true,
-    },
-    {
-      id: "proj-slot-3",
-      title: "Slot Karya #3 — Photo Retouching & Visual Editing",
-      category: "Editing Foto",
-      year: "2023",
-      clientOrContext: "Template Portofolio • Siap Diisi",
-      summary:
-        "Slot ini disiapkan untuk menampilkan hasil editing foto produk, color grading, atau komposisi visual before–after.",
-      tools: ["Editing Foto", "Color Grading"],
-      accentColor: "#38BDF8",
-      isTemplate: true,
-    },
-    {
-      id: "proj-slot-4",
-      title: "Slot Karya #4 — Proyek IT / Website Interaktif",
+      id: "proj-ekasrt",
+      title: "E-KASRT — Sistem Informasi Keuangan & Smart RT Digital",
       category: "IT & Web",
-      year: "2025",
-      clientOrContext: "Template Portofolio • Siap Diisi",
+      year: "2026",
+      clientOrContext: "Proyek S1 Teknik Informatika • GitHub @shadiqzx",
       summary:
-        "Slot ini disiapkan untuk proyek kuliah Teknik Informatika, eksplorasi jaringan TKJ, atau website yang kamu bangun.",
-      tools: ["Next.js", "Three.js", "Tailwind CSS"],
+        "Platform tata kelola RT modern berbasis Laravel 11 dengan antarmuka Executive Glassmorphism, manajemen 26 tabel database, loket tap e-KTP iuran warga, serta integrasi perangkat keras IoT ESP32 RFID untuk Posyandu Digital.",
+      tools: ["Laravel 11", "PHP", "MySQL", "ESP32 RFID IoT", "Glassmorphism UI"],
+      accentColor: "#2DD4BF",
+      liveUrl: "https://github.com/shadiqzx/E-KASRT",
+    },
+    {
+      id: "proj-youtube-shadiqzx",
+      title: "Channel YouTube Shadiqzx — Konten Kreatif & Tutorial IT",
+      category: "Konten Media",
+      year: "2017 – 2026",
+      clientOrContext: "1.15K+ Subscribers • 46 Video • 92K+ Views",
+      summary:
+        "Channel media digital sejak 2017 berisi showcase kreatif, short movie ('Cermin Retak'), dokumentasi KPL (PT TVRI & PT INTI Bandung), hingga video tutorial teknis Visual Basic–SQL Server dan demo aplikasi E-KASRT.",
+      tools: ["YouTube", "Video Production", "Storytelling", "Edukasi IT"],
+      accentColor: "#F2B705",
+      image: "/images/social/portrait-outdoor.webp",
+      liveUrl: "https://www.youtube.com/@ShadiqzxChannel",
+    },
+    {
+      id: "proj-digital-cv-3d",
+      title: "Website Digital Curriculum Vitae 3D Interaktif",
+      category: "IT & Web",
+      year: "2026",
+      clientOrContext: "Personal Web App • Live on GitHub Pages",
+      summary:
+        "Portofolio CV interaktif dengan objek 3D WebGL (Three.js), kartu ID Pass putar 3D, galeri sertifikat dengan zoom modal, Mode HR Ringkas siap cetak PDF, dan pipeline CI/CD GitHub Actions.",
+      tools: ["Next.js", "TypeScript", "Three.js", "Framer Motion", "Tailwind CSS"],
+      accentColor: "#38BDF8",
+      liveUrl: "https://github.com/shadiqzx/website-cv-syaifullah",
+    },
+    {
+      id: "proj-slot-design",
+      title: "Slot Karya Desain Grafis & Editing Foto (CV. Darusyifa Int.)",
+      category: "Desain Grafis",
+      year: "2023 – 2024",
+      clientOrContext: "Template Portofolio • Siap Upload Karya Cetak/Digital",
+      summary:
+        "Ruang khusus untuk menampilkan hasil desain grafis, materi cetak, kemasan, atau karya photo retouching saat bekerja di CV. Darusyifa Internasional.",
+      tools: ["Desain Grafis", "Media Cetak", "Editing Foto"],
       accentColor: "#A78BFA",
       isTemplate: true,
     },
@@ -441,27 +510,23 @@ export const cvData: CvData = {
   socials: [
     {
       label: "Instagram",
-      handle: "@username_kamu",
-      url: "#",
-      isPlaceholder: true,
+      handle: "@poelnextdoor",
+      url: "https://www.instagram.com/poelnextdoor/",
     },
     {
-      label: "LinkedIn",
-      handle: "Syaifullah Asshadiq",
-      url: "#",
-      isPlaceholder: true,
+      label: "YouTube",
+      handle: "@ShadiqzxChannel",
+      url: "https://www.youtube.com/@ShadiqzxChannel",
     },
     {
-      label: "Behance / Portfolio",
-      handle: "behance.net/kamu",
-      url: "#",
-      isPlaceholder: true,
+      label: "Facebook",
+      handle: "Syaifullah Asshadiq (@superrodiqq)",
+      url: "https://web.facebook.com/superrodiqq",
     },
     {
       label: "GitHub",
-      handle: "github.com/kamu",
-      url: "#",
-      isPlaceholder: true,
+      handle: "@shadiqzx",
+      url: "https://github.com/shadiqzx",
     },
   ],
 };

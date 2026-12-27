@@ -206,21 +206,56 @@ export function PortfolioSection() {
                 </button>
               </div>
 
+              {selectedProject.image && (
+                <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1620]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={withBasePath(selectedProject.image)}
+                    alt={selectedProject.title}
+                    className="max-h-64 w-full object-cover"
+                  />
+                </div>
+              )}
+
               <p className="mt-4 text-sm leading-relaxed text-[#d4e1ec]">
                 {selectedProject.summary}
               </p>
 
-              <div className="mt-5 rounded-2xl border border-white/10 bg-[#0b1620]/70 p-4 text-xs text-[#9fb4c7]">
-                <div className="font-semibold text-[#faf6ee]">
-                  Cara Mengisi Karya Asli di Slot Ini:
-                </div>
-                <p className="mt-1">
-                  Buka file <code className="text-[#f2b705]">src/data/cvData.ts</code>{" "}
-                  pada bagian <code className="text-[#2dd4bf]">projects</code>, lalu
-                  ganti judul, deskripsi, tools, serta tambahkan gambar di{" "}
-                  <code className="text-[#f2b705]">public/images/</code>.
-                </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {selectedProject.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-[#d4e1ec]"
+                  >
+                    {tool}
+                  </span>
+                ))}
               </div>
+
+              {selectedProject.liveUrl ? (
+                <div className="mt-5 flex justify-end border-t border-white/10 pt-4">
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#f2b705] px-4 py-2.5 text-xs font-bold text-[#0b1620] hover:bg-[#ffc61a]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Lihat Proyek / Channel
+                  </a>
+                </div>
+              ) : (
+                <div className="mt-5 rounded-2xl border border-white/10 bg-[#0b1620]/70 p-4 text-xs text-[#9fb4c7]">
+                  <div className="font-semibold text-[#faf6ee]">
+                    Slot Siap Dilengkapi Gambar Karya Asli:
+                  </div>
+                  <p className="mt-1">
+                    Tambahkan file desain/editing kamu ke{" "}
+                    <code className="text-[#f2b705]">public/images/</code> lalu
+                    perbarui di <code className="text-[#2dd4bf]">src/data/cvData.ts</code>.
+                  </p>
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}

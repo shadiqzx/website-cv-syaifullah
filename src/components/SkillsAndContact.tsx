@@ -240,12 +240,12 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Social Slots */}
+            {/* Social Links */}
             <div className="mt-6">
               <div className="text-xs font-medium uppercase tracking-wider text-[#9fb4c7]">
-                Tautan Media Sosial (Dapat dilengkapi di cvData.ts)
+                Akun &amp; Media Sosial Resmi
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {socials.map((soc) => (
                   <a
                     key={soc.label}
@@ -255,13 +255,21 @@ export function ContactSection() {
                     onClick={(e) => {
                       if (soc.url === "#") e.preventDefault();
                     }}
-                    className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                    className={`flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-xs transition ${
                       soc.isPlaceholder
                         ? "border-dashed border-white/15 bg-white/[0.02] text-[#9fb4c7]"
-                        : "border-white/15 bg-white/5 text-[#faf6ee] hover:border-[#f2b705]/50 hover:text-[#f2b705]"
+                        : "border-white/15 bg-white/5 text-[#faf6ee] hover:border-[#f2b705]/50 hover:bg-[#122636]"
                     }`}
                   >
-                    {soc.label}
+                    <div>
+                      <div className="font-semibold text-[#faf6ee]">
+                        {soc.label}
+                      </div>
+                      <div className="text-[11px] text-[#9fb4c7]">
+                        {soc.handle}
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#f2b705]" />
                   </a>
                 ))}
               </div>

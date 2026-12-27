@@ -2,8 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, Layers, Sparkles, MapPin } from "lucide-react";
-import { cvData } from "@/data/cvData";
+import { Briefcase, GraduationCap, Layers, Sparkles, MapPin, Camera, ArrowUpRight } from "lucide-react";
+import { cvData, withBasePath } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
 
 const fadeUp = {
@@ -12,7 +12,7 @@ const fadeUp = {
 };
 
 export function AboutSection() {
-  const { profile, highlights } = cvData;
+  const { profile, highlights, galleryPhotos } = cvData;
 
   return (
     <section id="tentang" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
@@ -44,9 +44,14 @@ export function AboutSection() {
           className="lg:col-span-7"
         >
           <TiltCard className="h-full rounded-3xl border border-white/10 bg-[#122332]/80 p-7 backdrop-blur-md">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#2dd4bf]">
-              <Layers className="h-4 w-4" />
-              Profil Singkat
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#2dd4bf]">
+                <Layers className="h-4 w-4" />
+                Profil Singkat
+              </div>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#f2b705]">
+                {profile.nickname}
+              </span>
             </div>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-[#d4e1ec]">
               {profile.aboutParagraphs.map((paragraph, index) => (
@@ -96,6 +101,63 @@ export function AboutSection() {
           ))}
         </div>
       </div>
+
+      {/* Curated Social Photos Bento Strip */}
+      {galleryPhotos.length > 0 && (
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          variants={fadeUp}
+          className="mt-6 rounded-3xl border border-white/10 bg-[#122332]/65 p-6 backdrop-blur-md"
+        >
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#f2b705]">
+              <Camera className="h-4 w-4" />
+              Galeri Momen &amp; Aktivitas (@poelnextdoor)
+            </div>
+            <a
+              href="https://www.instagram.com/poelnextdoor/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2dd4bf] hover:underline"
+            >
+              Lihat Instagram
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {galleryPhotos.map((photo) => (
+              <a
+                key={photo.id}
+                href={photo.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b1620]"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={withBasePath(photo.src)}
+                    alt={photo.caption}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-[50%_25%] transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+                  <span className="font-medium text-[#faf6ee]">
+                    {photo.caption}
+                  </span>
+                  <span className="text-[10px] text-[#9fb4c7]">
+                    {photo.sourceLabel}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </motion.div>
+      )}
     </section>
   );
 }

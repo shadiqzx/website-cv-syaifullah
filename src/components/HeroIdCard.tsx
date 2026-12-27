@@ -68,7 +68,7 @@ export function HeroIdCard() {
                         src={withBasePath(profile.avatarImage)}
                         alt={profile.fullName}
                         onError={() => setImgError(true)}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover object-top"
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center">
@@ -199,10 +199,15 @@ export function HeroIdCard() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-3 text-center text-[11px] text-[#9fb4c7]">
-                Tip: Simpan foto profil kamu di{" "}
-                <code className="text-[#f2b705]">public/images/profile.jpg</code>{" "}
-                lalu aktifkan di <code className="text-[#f2b705]">cvData.ts</code>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center text-[11px] text-[#9fb4c7]">
+                Aktif di{" "}
+                <span className="font-semibold text-[#f2b705]">
+                  IG @poelnextdoor
+                </span>{" "}
+                •{" "}
+                <span className="font-semibold text-[#2dd4bf]">
+                  YT @ShadiqzxChannel
+                </span>
               </div>
             </div>
           </motion.div>
