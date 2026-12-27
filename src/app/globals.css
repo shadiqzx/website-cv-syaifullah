@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0b1620;
+  --bg-secondary: #122332;
+  --bg-card: #162b3d;
+  --text-primary: #faf6ee;
+  --text-muted: #9fb4c7;
+  --accent-gold: #f2b705;
+  --accent-teal: #2dd4bf;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-space);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle studio grid background for depth */
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(250, 246, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 246, 238, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1620;
+}
+::-webkit-scrollbar-thumb {
+  background: #233f57;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f2b705;
+}
+
+/* Clean Print Stylesheet for HR / ATS PDF Download */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

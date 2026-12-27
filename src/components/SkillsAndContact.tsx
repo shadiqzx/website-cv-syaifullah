@@ -1,0 +1,333 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Cpu,
+  Mail,
+  Phone,
+  MapPin,
+  Copy,
+  Check,
+  Send,
+  Wrench,
+  ArrowUpRight,
+} from "lucide-react";
+import { cvData, SkillItem } from "@/data/cvData";
+import { TiltCard } from "./TiltCard";
+
+const levelBadgeClass: Record<SkillItem["level"], string> = {
+  Mahir: "border-[#f2b705]/40 bg-[#f2b705]/15 text-[#f2b705]",
+  "Menengah–Lanjut": "border-[#2dd4bf]/40 bg-[#2dd4bf]/15 text-[#2dd4bf]",
+  Menengah: "border-sky-400/40 bg-sky-400/15 text-sky-300",
+  Aktif: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300",
+  Dasar: "border-white/20 bg-white/10 text-[#d4e1ec]",
+};
+
+export function SkillsSection() {
+  const categories: SkillItem["category"][] = [
+    "Kreatif & Media",
+    "Teknologi & IT",
+    "Bahasa",
+  ];
+
+  return (
+    <section
+      id="keahlian"
+      className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6"
+    >
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f2b705]/30 bg-[#f2b705]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#f2b705]">
+          <Cpu className="h-3.5 w-3.5" />
+          Kompetensi &amp; Keahlian
+        </span>
+        <h2 className="mt-3 font-[family-name:var(--font-space)] text-3xl font-bold text-[#faf6ee] sm:text-4xl">
+          Keahlian Inti &amp; Perangkat Kerja
+        </h2>
+      </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        {categories.map((cat, cIdx) => {
+          const items = cvData.skills.filter((s) => s.category === cat);
+          return (
+            <motion.div
+              key={cat}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: cIdx * 0.08 }}
+            >
+              <TiltCard className="h-full rounded-3xl border border-white/10 bg-[#122332]/85 p-6 backdrop-blur-md">
+                <h3 className="font-[family-name:var(--font-space)] text-lg font-bold text-[#faf6ee]">
+                  {cat}
+                </h3>
+                <div className="mt-5 space-y-4">
+                  {items.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="rounded-2xl border border-white/10 bg-[#0b1620]/60 p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold text-[#faf6ee]">
+                          {skill.name}
+                        </span>
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                            levelBadgeClass[skill.level]
+                          }`}
+                        >
+                          {skill.level}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-[#9fb4c7]">
+                        {skill.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </TiltCard>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Modular Software/Tools Strip */}
+      <div className="mt-6 rounded-3xl border border-dashed border-white/15 bg-[#122332]/50 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <Wrench className="h-4 w-4 text-[#2dd4bf]" />
+            <span className="font-[family-name:var(--font-space)] text-sm font-bold text-[#faf6ee]">
+              Daftar Software &amp; Tools Spesifik
+            </span>
+          </div>
+          {cvData.tools.length === 0 ? (
+            <span className="text-xs text-[#9fb4c7]">
+              {cvData.toolsPendingNote}
+            </span>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {cvData.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#faf6ee]"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ContactSection() {
+  const { profile, socials } = cvData;
+  const [copied, setCopied] = useState(false);
+  const [senderName, setSenderName] = useState("");
+  const [messageText, setMessageText] = useState("");
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
+  const handleSendViaWhatsApp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = `Halo ${profile.shortName}, saya ${
+      senderName.trim() || "rekan/rekruter"
+    }. ${messageText.trim() || "Saya tertarik berdiskusi mengenai profil CV kamu."}`;
+    window.open(
+      `${profile.whatsappUrl}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  return (
+    <section
+      id="kontak"
+      className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6"
+    >
+      <div className="rounded-[2rem] border border-white/15 bg-gradient-to-br from-[#142738] via-[#10202e] to-[#0b1620] p-7 shadow-2xl sm:p-10">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2dd4bf]">
+              Mari Terhubung
+            </span>
+            <h2 className="mt-4 font-[family-name:var(--font-space)] text-3xl font-bold text-[#faf6ee] sm:text-4xl">
+              Siap Berkolaborasi untuk Proyek atau Tim Anda
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#9fb4c7]">
+              Silakan hubungi saya melalui email atau WhatsApp untuk diskusi
+              kebutuhan desain grafis, konten media, maupun posisi kerja/magang.
+            </p>
+
+            <div className="mt-7 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0b1620]/70 p-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f2b705]/15 text-[#f2b705]">
+                    <Mail className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#9fb4c7]">
+                      Email
+                    </div>
+                    <div className="text-sm font-semibold text-[#faf6ee]">
+                      {profile.email}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-[#faf6ee] transition hover:border-[#f2b705]/50 hover:text-[#f2b705]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#2dd4bf]" />
+                      Tersalin
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Salin Email
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <a
+                href={profile.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#0b1620]/70 p-4 transition hover:border-[#2dd4bf]/50"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2dd4bf]/15 text-[#2dd4bf]">
+                    <Phone className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#9fb4c7]">
+                      WhatsApp / Telepon
+                    </div>
+                    <div className="text-sm font-semibold text-[#faf6ee]">
+                      {profile.phoneDisplay}
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-[#2dd4bf]" />
+              </a>
+
+              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0b1620]/70 p-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#faf6ee]">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-[11px] uppercase tracking-wider text-[#9fb4c7]">
+                    Domisili
+                  </div>
+                  <div className="text-sm font-semibold text-[#faf6ee]">
+                    {profile.locationPublic}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Slots */}
+            <div className="mt-6">
+              <div className="text-xs font-medium uppercase tracking-wider text-[#9fb4c7]">
+                Tautan Media Sosial (Dapat dilengkapi di cvData.ts)
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {socials.map((soc) => (
+                  <a
+                    key={soc.label}
+                    href={soc.url}
+                    target={soc.url === "#" ? undefined : "_blank"}
+                    rel={soc.url === "#" ? undefined : "noreferrer"}
+                    onClick={(e) => {
+                      if (soc.url === "#") e.preventDefault();
+                    }}
+                    className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                      soc.isPlaceholder
+                        ? "border-dashed border-white/15 bg-white/[0.02] text-[#9fb4c7]"
+                        : "border-white/15 bg-white/5 text-[#faf6ee] hover:border-[#f2b705]/50 hover:text-[#f2b705]"
+                    }`}
+                  >
+                    {soc.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Direct WhatsApp Message Composer */}
+          <form
+            onSubmit={handleSendViaWhatsApp}
+            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1620]/70 p-6 lg:col-span-6"
+          >
+            <div>
+              <h3 className="font-[family-name:var(--font-space)] text-xl font-bold text-[#faf6ee]">
+                Kirim Pesan Cepat via WhatsApp
+              </h3>
+              <p className="mt-1 text-xs text-[#9fb4c7]">
+                Tulis pesan singkat di bawah, lalu langsung terhubung ke chat
+                WhatsApp saya.
+              </p>
+
+              <div className="mt-5 space-y-4">
+                <div>
+                  <label
+                    htmlFor="senderName"
+                    className="mb-1.5 block text-xs font-medium text-[#d4e1ec]"
+                  >
+                    Nama / Perusahaan
+                  </label>
+                  <input
+                    id="senderName"
+                    type="text"
+                    value={senderName}
+                    onChange={(e) => setSenderName(e.target.value)}
+                    placeholder="Contoh: Budi — HR PT Kreatif Digital"
+                    className="w-full rounded-xl border border-white/15 bg-[#122332] px-4 py-2.5 text-sm text-[#faf6ee] placeholder:text-[#6e8599] focus:border-[#f2b705] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="messageText"
+                    className="mb-1.5 block text-xs font-medium text-[#d4e1ec]"
+                  >
+                    Pesan
+                  </label>
+                  <textarea
+                    id="messageText"
+                    rows={4}
+                    value={messageText}
+                    onChange={(e) => setMessageText(e.target.value)}
+                    placeholder="Halo Syaifullah, saya tertarik mengajak diskusi proyek desain / lowongan kerja..."
+                    className="w-full rounded-xl border border-white/15 bg-[#122332] px-4 py-2.5 text-sm text-[#faf6ee] placeholder:text-[#6e8599] focus:border-[#f2b705] focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f2b705] px-5 py-3 text-sm font-bold text-[#0b1620] shadow-lg shadow-[#f2b705]/20 transition hover:bg-[#ffc61a]"
+            >
+              <Send className="h-4 w-4" />
+              Kirim Pesan ke WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
