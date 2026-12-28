@@ -2,10 +2,29 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FolderKanban, ExternalLink, Eye, X, Layers } from "lucide-react";
+import {
+  FolderKanban,
+  ExternalLink,
+  Eye,
+  X,
+  Layers,
+  Globe,
+  Heart,
+  CalendarCheck,
+  Gift,
+  Store,
+  MessageCircle,
+} from "lucide-react";
 import { cvData, ProjectCategory, ProjectItem } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
 import { ProtectedImage } from "./ProtectedImage";
+
+const serviceIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  "srv-wedding": Heart,
+  "srv-formal": CalendarCheck,
+  "srv-birthday": Gift,
+  "srv-commercial": Store,
+};
 
 const categories: ProjectCategory[] = [
   "Semua",
@@ -15,7 +34,11 @@ const categories: ProjectCategory[] = [
   "IT & Web",
 ];
 
-export function PortfolioSection() {
+interface PortfolioSectionProps {
+  onOrderService?: (inquiryLabel: string) => void;
+}
+
+export function PortfolioSection({ onOrderService }: PortfolioSectionProps) {
   const [activeCategory, setActiveCategory] =
     useState<ProjectCategory>("Semua");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
@@ -48,8 +71,9 @@ export function PortfolioSection() {
             Etalase Proyek Kreatif &amp; Digital
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#9fb4c7]">
-            Proyek pilihan dari pengembangan web, sistem IoT, konten YouTube,
-            serta slot desain grafis.
+            Layanan pembuatan website custom (nikahan, acara formal, ucapan
+            ulang tahun, dan komersial) serta proyek pilihan web, IoT, konten
+            YouTube, dan desain grafis.
           </p>
         </div>
 
@@ -69,6 +93,90 @@ export function PortfolioSection() {
               {cat}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* Jasa Pembuatan Website Showcase */}
+      <div className="glass-surface mt-8 rounded-3xl p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/35 bg-cyan-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-200">
+              <Globe className="h-3.5 w-3.5" />
+              Open Order • Jasa Pembuatan Website
+            </span>
+            <h3 className="mt-2 font-[family-name:var(--font-space)] text-xl font-bold text-[#faf6ee]">
+              Pilihan Layanan Website Custom
+            </h3>
+          </div>
+          <span className="text-xs text-[#9fb4c7]">
+            Desain responsif desktop &amp; HP • Konsultasi via WhatsApp
+          </span>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {cvData.services.map((srv) => {
+            const Icon = serviceIcons[srv.id] || Globe;
+            return (
+              <div
+                key={srv.id}
+                className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#0b1620]/75 p-4 transition hover:border-white/30"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5"
+                      style={{ color: srv.accentColor }}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span
+                      className="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-[#0b1620]"
+                      style={{ backgroundColor: srv.accentColor }}
+                    >
+                      {srv.badge}
+                    </span>
+                  </div>
+                  <h4 className="mt-3 font-[family-name:var(--font-space)] text-sm font-bold text-[#faf6ee]">
+                    {srv.title}
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#c6d6e4]">
+                    {srv.summary}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {srv.features.map((feat) => (
+                      <span
+                        key={feat}
+                        className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-[#d4e1ec]"
+                      >
+                        {feat}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onOrderService) {
+                      onOrderService(srv.inquiryLabel);
+                    } else {
+                      window.open(
+                        `${cvData.profile.whatsappUrl}?text=${encodeURIComponent(
+                          `Halo ${cvData.profile.shortName}, saya tertarik memesan jasa ${srv.inquiryLabel}.`
+                        )}`,
+                        "_blank",
+                        "noopener,noreferrer"
+                      );
+                    }
+                  }}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-[#faf6ee] transition hover:border-amber-300/60 hover:bg-[#f2b705] hover:text-[#0b1620]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Pesan Layanan Ini
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
 

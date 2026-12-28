@@ -76,6 +76,17 @@ export interface SocialLink {
   isPlaceholder?: boolean;
 }
 
+export interface ServiceItem {
+  id: string;
+  shortTitle: string;
+  title: string;
+  badge: string;
+  inquiryLabel: string;
+  summary: string;
+  features: string[];
+  accentColor: string;
+}
+
 export interface GalleryPhoto {
   id: string;
   src: string;
@@ -104,6 +115,7 @@ export interface CvData {
     outdoorPortraitImage: string;
   };
   highlights: { label: string; value: string; detail: string }[];
+  services: ServiceItem[];
   galleryPhotos: GalleryPhoto[];
   experiences: ExperienceItem[];
   educations: EducationItem[];
@@ -146,24 +158,25 @@ export const cvData: CvData = {
     fullName: "Syaifullah Asshadiq",
     shortName: "Syaifullah",
     nickname: "Bang Ipul / Shadiqzx",
-    role: "Content Media Specialist, Graphic Designer & Full-Stack IT",
+    role: "Content Media, Graphic Designer & Web Developer",
     subRoles: [
+      "Jasa Pembuatan Website",
       "Spesialis Konten Media",
       "Desainer Grafis",
       "S1 Teknik Informatika",
       "Kreator YouTube (Shadiqzx)",
     ],
     tagline:
-      "Menggabungkan kepekaan desain grafis, pengalaman produksi konten media sejak 2017, dan pengembangan sistem web/IoT sebagai mahasiswa S1 Teknik Informatika.",
+      "Menggabungkan kepekaan desain grafis, pengalaman produksi konten media sejak 2017, dan layanan pembuatan website custom untuk pernikahan, acara formal, ucapan ulang tahun, hingga bisnis komersial.",
     aboutParagraphs: [
-      "Saya Syaifullah Asshadiq (akrab disapa Bang Ipul atau dikenal secara online sebagai Shadiqzx) — seorang Desainer Grafis, Spesialis Konten Media, sekaligus mahasiswa S1 Teknik Informatika di STMIK Pranata Indonesia.",
-      "Berbekal pengalaman profesional di CV. Darusyifa Internasional untuk media cetak maupun digital serta perjalanan sebagai konten kreator YouTube sejak 2017 (1,15K+ subscriber & 92K+ tayangan), saya terbiasa memadukan storytelling visual dengan eksekusi teknis—mulai dari tutorial pemrograman & SQL hingga proyek web Laravel + IoT ESP32 (E-KASRT).",
-      "Di luar dunia kreatif dan teknologi, saya juga aktif berolahraga basket dan bersepeda (termasuk dokumentasi Kejurnas 2022) yang membentuk disiplin dan kerja sama tim.",
+      "Saya Syaifullah Asshadiq (akrab disapa Bang Ipul atau dikenal secara online sebagai Shadiqzx) — seorang Desainer Grafis, Spesialis Konten Media, Web Developer, sekaligus mahasiswa S1 Teknik Informatika di STMIK Pranata Indonesia.",
+      "Saat ini saya juga membuka jasa pembuatan website custom yang responsif dan modern—mulai dari website undangan pernikahan digital, website acara formal/event, web ucapan ulang tahun interaktif, hingga website komersial & company profile untuk bisnis maupun UMKM.",
+      "Berbekal pengalaman profesional di CV. Darusyifa Internasional untuk media cetak maupun digital serta perjalanan sebagai konten kreator YouTube sejak 2017 (1,15K+ subscriber & 92K+ tayangan), saya memadukan storytelling visual dengan eksekusi teknis—mulai dari desain UI, tutorial pemrograman & SQL, hingga proyek web Laravel + IoT ESP32 (E-KASRT).",
     ],
     locationPublic: "Kota Bekasi, Jawa Barat, Indonesia",
     fullAddressForPrint:
       "Jl. Lumbu Tengah 9A No.366, Bojong Rawalumbu, Kec. Rawalumbu, Kota Bekasi, Jawa Barat 17116",
-    availability: "Terbuka untuk Kolaborasi, Freelance & Karier",
+    availability: "Open Jasa Pembuatan Web, Freelance & Kolaborasi",
     phoneDisplay: "+62 858 1073 4801",
     whatsappUrl: "https://wa.me/6285810734801",
     email: "blackshadiqo@gmail.com",
@@ -173,9 +186,9 @@ export const cvData: CvData = {
 
   highlights: [
     {
-      label: "Fokus Keahlian",
-      value: "Media & Tech",
-      detail: "Desain Grafis, Konten Media & Web/IoT",
+      label: "Jasa Pembuatan Web",
+      value: "4 Kategori",
+      detail: "Nikahan, Acara Formal, Ucapan Ultah & Komersial",
     },
     {
       label: "Kreator Digital",
@@ -186,6 +199,53 @@ export const cvData: CvData = {
       label: "Pendidikan & Karya",
       value: "S1 TI • E-KASRT",
       detail: "9 Sertifikat & Proyek Smart RT IoT",
+    },
+  ],
+
+  services: [
+    {
+      id: "srv-wedding",
+      shortTitle: "Website Nikahan",
+      title: "Website Undangan Pernikahan Digital",
+      badge: "Wedding",
+      inquiryLabel: "Website Undangan Pernikahan",
+      summary:
+        "Undangan pernikahan digital interaktif dengan desain elegan, nama tamu custom, galeri foto prewedding, hitung mundur hari H, peta lokasi, dan konfirmasi RSVP.",
+      features: ["Custom Nama Tamu", "RSVP & Ucapan", "Peta GPS & Countdown", "Musik Latar"],
+      accentColor: "#F2B705",
+    },
+    {
+      id: "srv-formal",
+      shortTitle: "Acara Formal",
+      title: "Website Acara Formal & Event Resmi",
+      badge: "Formal Event",
+      inquiryLabel: "Website Acara Formal / Event",
+      summary:
+        "Website rapi dan kredibel untuk seminar, wisuda, gathering, syukuran, rapat organisasi, hingga undangan acara resmi lengkap dengan rundown & registrasi.",
+      features: ["Rundown & Info Acara", "Registrasi Kehadiran", "Tampilan Mobile Rapi", "Akses Cepat"],
+      accentColor: "#2DD4BF",
+    },
+    {
+      id: "srv-birthday",
+      shortTitle: "Web Ucapan Ultah",
+      title: "Website Ucapan Ulang Tahun & Momen Spesial",
+      badge: "Birthday & Gift",
+      inquiryLabel: "Website Ucapan Ulang Tahun",
+      summary:
+        "Hadiah digital personal penuh animasi untuk kejutan ulang tahun, anniversary, atau momen berkesan dengan galeri foto, musik, dan surat ucapan interaktif.",
+      features: ["Animasi Kejutan", "Galeri Kenangan", "Pesan Personal", "Link Khusus"],
+      accentColor: "#F472B6",
+    },
+    {
+      id: "srv-commercial",
+      shortTitle: "Web Komersial",
+      title: "Website Komersial, UMKM & Company Profile",
+      badge: "Commercial",
+      inquiryLabel: "Website Komersial / Bisnis",
+      summary:
+        "Website profesional untuk bisnis, toko, brand lokal, hingga landing page promosi produk dengan integrasi langsung ke order WhatsApp dan performa kencang.",
+      features: ["Company Profile / Katalog", "CTA Order WhatsApp", "SEO Friendly", "Responsif Semua Layar"],
+      accentColor: "#38BDF8",
     },
   ],
 
@@ -214,6 +274,20 @@ export const cvData: CvData = {
   ],
 
   experiences: [
+    {
+      id: "exp-freelance-web",
+      role: "Freelance Web Developer — Jasa Pembuatan Website",
+      company: "Layanan Independen (Bekasi & Online)",
+      period: "Sekarang (Open Order)",
+      type: "Jasa & Freelance",
+      summary:
+        "Menyediakan jasa perancangan dan pembuatan website custom siap pakai untuk kebutuhan personal, acara resmi, hingga bisnis komersial.",
+      highlights: [
+        "Membangun website undangan pernikahan digital, website acara formal/event, serta web ucapan ulang tahun beranimasi.",
+        "Mengembangkan website komersial, company profile UMKM, dan landing page terintegrasi WhatsApp yang responsif di desktop maupun HP.",
+      ],
+      tags: ["Web Nikahan", "Acara Formal", "Ucapan Ultah", "Web Komersial"],
+    },
     {
       id: "exp-media-specialist",
       role: "Spesialis Konten Media",
@@ -329,7 +403,7 @@ export const cvData: CvData = {
       level: "Menengah",
       category: "Teknologi & IT",
       description:
-        "Membangun aplikasi web menggunakan Laravel/PHP, MySQL, Next.js, TypeScript, dan Tailwind CSS.",
+        "Membuat website nikahan, acara formal, web ucapan ultah, serta website komersial menggunakan Next.js, TypeScript, Laravel/PHP, MySQL, dan Tailwind CSS.",
     },
     {
       name: "IoT, Jaringan (TKJ) & Desktop",

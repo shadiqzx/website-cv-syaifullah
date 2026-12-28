@@ -8,6 +8,7 @@ import {
   Box,
   Layers,
   MessageCircle,
+  Globe,
 } from "lucide-react";
 import { cvData } from "@/data/cvData";
 import { Navbar, MobileBottomNav, MENU_ITEMS, MenuId } from "./Navbar";
@@ -34,9 +35,17 @@ export function DigitalCvApp() {
   const [activeMenu, setActiveMenu] = useState<MenuId>("beranda");
   const [quickCvMode, setQuickCvMode] = useState(false);
   const [wireframeMode, setWireframeMode] = useState(false);
+  const [selectedServiceInquiry, setSelectedServiceInquiry] = useState<string>(
+    "Umum / Kerja & Kolaborasi"
+  );
   const gyro = useMobileGyro(activeMenu === "beranda" && !quickCvMode);
 
-  const { profile, highlights } = cvData;
+  const { profile, highlights, services } = cvData;
+
+  const handleOrderService = (inquiryLabel: string) => {
+    setSelectedServiceInquiry(inquiryLabel);
+    handleSelectMenu("kontak");
+  };
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -244,6 +253,44 @@ export function DigitalCvApp() {
                       ))}
                     </div>
 
+                    {/* Compact Web Creation Service Quick-Order Strip */}
+                    <div className="glass-surface mt-6 rounded-2xl p-4 sm:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-200">
+                          <Globe className="h-4 w-4 text-cyan-300" />
+                          <span>Jasa Pembuatan Website • Open Order</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectMenu("karya")}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:underline"
+                        >
+                          Lihat Detail Paket
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+                        {services.map((srv) => (
+                          <button
+                            key={srv.id}
+                            type="button"
+                            onClick={() => handleOrderService(srv.inquiryLabel)}
+                            className="flex flex-col justify-between rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                          >
+                            <span
+                              className="text-[10px] font-bold uppercase tracking-wider"
+                              style={{ color: srv.accentColor }}
+                            >
+                              {srv.badge}
+                            </span>
+                            <span className="mt-0.5 font-[family-name:var(--font-space)] text-xs font-bold text-white sm:text-sm">
+                              {srv.shortTitle}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     {/* Quick Directory Glass Cards */}
                     <div className="mt-6">
                       <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-300">
@@ -317,7 +364,7 @@ export function DigitalCvApp() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.18 }}
                 >
-                  <PortfolioSection />
+                  <PortfolioSection onOrderService={handleOrderService} />
                 </motion.div>
               )}
 
@@ -341,7 +388,10 @@ export function DigitalCvApp() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.18 }}
                 >
-                  <ContactSection />
+                  <ContactSection
+                    selectedServiceInquiry={selectedServiceInquiry}
+                    onSelectServiceInquiry={setSelectedServiceInquiry}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>

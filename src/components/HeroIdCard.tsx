@@ -119,7 +119,7 @@ export function HeroIdCard({ gyro }: HeroIdCardProps) {
                       {profile.fullName}
                     </h2>
                     <p className="mt-1 text-xs font-semibold text-amber-300">
-                      Content Media, Design &amp; Web/IoT
+                      Jasa Web, Desain Grafis &amp; Media
                     </p>
                     <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-slate-200">
                       <MapPin className="h-3 w-3 text-cyan-300" />
@@ -130,21 +130,21 @@ export function HeroIdCard({ gyro }: HeroIdCardProps) {
 
                 {/* Creative Pass Focus Pills */}
                 <div className="mt-6 space-y-2.5 rounded-2xl border border-white/15 bg-slate-950/35 p-4 shadow-inner">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-300">Spesialisasi</span>
-                    <span className="font-semibold text-white">
-                      Media, Desain &amp; IT
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="shrink-0 text-slate-300">Spesialisasi</span>
+                    <span className="text-right font-semibold text-white">
+                      Media, Desain &amp; Jasa Web
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-300">Pendidikan</span>
-                    <span className="font-semibold text-cyan-200">
-                      S1 Teknik Informatika
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="shrink-0 text-slate-300">Layanan Web</span>
+                    <span className="text-right font-semibold text-cyan-200">
+                      Nikahan, Formal, Ultah &amp; Bisnis
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-300">Karya &amp; Prestasi</span>
-                    <span className="font-semibold text-amber-300">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="shrink-0 text-slate-300">Karya &amp; Prestasi</span>
+                    <span className="text-right font-semibold text-amber-300">
                       E-KASRT • {certificates.length} Sertifikat
                     </span>
                   </div>
@@ -154,7 +154,7 @@ export function HeroIdCard({ gyro }: HeroIdCardProps) {
               <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
                 <div className="flex items-center gap-1.5 text-xs text-slate-200">
                   <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" />
-                  <span>Open to Work &amp; Collab</span>
+                  <span>Open Jasa Web &amp; Collab</span>
                 </div>
                 <span className="font-[family-name:var(--font-jetbrains)] text-[11px] font-semibold text-amber-300">
                   @SHADIQZX

@@ -52,9 +52,9 @@ export const MENU_ITEMS: {
   },
   {
     id: "karya",
-    label: "Karya",
+    label: "Karya & Jasa",
     mobileLabel: "Karya",
-    description: "E-KASRT, YouTube & Web",
+    description: "Portofolio & Jasa Pembuatan Web",
     icon: FolderKanban,
   },
   {

@@ -122,12 +122,33 @@ export function SkillsSection() {
   );
 }
 
-export function ContactSection() {
-  const { profile, socials } = cvData;
+interface ContactSectionProps {
+  selectedServiceInquiry?: string;
+  onSelectServiceInquiry?: (label: string) => void;
+}
+
+const GENERAL_TOPIC = "Umum / Kerja & Kolaborasi";
+
+export function ContactSection({
+  selectedServiceInquiry = GENERAL_TOPIC,
+  onSelectServiceInquiry,
+}: ContactSectionProps) {
+  const { profile, socials, services } = cvData;
   const [copied, setCopied] = useState(false);
   const [waSent, setWaSent] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [messageText, setMessageText] = useState("");
+  const [localTopic, setLocalTopic] = useState(selectedServiceInquiry);
+
+  const activeTopic = onSelectServiceInquiry
+    ? selectedServiceInquiry
+    : localTopic;
+  const setActiveTopic = onSelectServiceInquiry || setLocalTopic;
+
+  const topicOptions = [
+    GENERAL_TOPIC,
+    ...services.map((s) => s.inquiryLabel),
+  ];
 
   const handleCopyEmail = async () => {
     try {
@@ -152,9 +173,14 @@ export function ContactSection() {
 
   const handleSendViaWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
+    const isWebOrder = activeTopic !== GENERAL_TOPIC;
+    const defaultBody = isWebOrder
+      ? `Saya tertarik memesan jasa pembuatan ${activeTopic}. Boleh info detail paket & estimasi pengerjaannya?`
+      : "Saya tertarik berdiskusi mengenai profil CV kamu.";
+    const topicPrefix = isWebOrder ? `[Minat Jasa: ${activeTopic}] ` : "";
     const text = `Halo ${profile.shortName}, saya ${
-      senderName.trim() || "rekan/rekruter"
-    }. ${messageText.trim() || "Saya tertarik berdiskusi mengenai profil CV kamu."}`;
+      senderName.trim() || "rekan/klien"
+    }. ${topicPrefix}${messageText.trim() || defaultBody}`;
     setWaSent(true);
     setTimeout(() => setWaSent(false), 2500);
     window.open(
@@ -179,8 +205,10 @@ export function ContactSection() {
               Siap Berkolaborasi untuk Proyek atau Tim Anda
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9fb4c7]">
-              Silakan hubungi saya melalui email atau WhatsApp untuk diskusi
-              kebutuhan desain grafis, konten media, maupun posisi kerja/magang.
+              Silakan hubungi saya melalui email atau WhatsApp untuk memesan
+              jasa pembuatan website (nikahan, acara formal, ucapan ultah,
+              komersial), kebutuhan desain grafis, konten media, maupun posisi
+              kerja/magang.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -306,6 +334,30 @@ export function ContactSection() {
 
               <div className="mt-5 space-y-4">
                 <div>
+                  <span className="mb-1.5 block text-xs font-medium text-[#d4e1ec]">
+                    Pilih Kebutuhan / Layanan Website
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {topicOptions.map((topic) => {
+                      const isSelected = activeTopic === topic;
+                      return (
+                        <button
+                          key={topic}
+                          type="button"
+                          onClick={() => setActiveTopic(topic)}
+                          className={`rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                            isSelected
+                              ? "border-cyan-300 bg-cyan-400/20 text-cyan-200"
+                              : "border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white"
+                          }`}
+                        >
+                          {topic}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div>
                   <label
                     htmlFor="senderName"
                     className="mb-1.5 block text-xs font-medium text-[#d4e1ec]"
@@ -317,7 +369,7 @@ export function ContactSection() {
                     type="text"
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="Contoh: Budi — HR PT Kreatif Digital"
+                    placeholder="Contoh: Budi — Klien / HR Perusahaan"
                     className="w-full rounded-xl border border-white/15 bg-[#122332] px-4 py-2.5 text-sm text-[#faf6ee] placeholder:text-[#6e8599] focus:border-[#f2b705] focus:outline-none"
                   />
                 </div>
@@ -333,7 +385,11 @@ export function ContactSection() {
                     rows={4}
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
-                    placeholder="Halo Syaifullah, saya tertarik mengajak diskusi proyek desain / lowongan kerja..."
+                    placeholder={
+                      activeTopic !== GENERAL_TOPIC
+                        ? `Halo Syaifullah, saya mau tanya jasa ${activeTopic} untuk tanggal/konsep...`
+                        : "Halo Syaifullah, saya tertarik mengajak diskusi proyek atau lowongan kerja..."
+                    }
                     className="w-full rounded-xl border border-white/15 bg-[#122332] px-4 py-2.5 text-sm text-[#faf6ee] placeholder:text-[#6e8599] focus:border-[#f2b705] focus:outline-none"
                   />
                 </div>
