@@ -253,23 +253,23 @@ export function DigitalCvApp() {
                       ))}
                     </div>
 
-                    {/* Compact Web Creation Service Quick-Order Strip */}
+                    {/* Compact Creative & Web Service Quick-Order Strip */}
                     <div className="glass-surface mt-6 rounded-2xl p-4 sm:p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-200">
                           <Globe className="h-4 w-4 text-cyan-300" />
-                          <span>Jasa Pembuatan Website • Open Order</span>
+                          <span>Jasa Web, Editor &amp; Remote Work • Open Order</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleSelectMenu("karya")}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:underline"
                         >
-                          Lihat Detail Paket
+                          Lihat Detail Layanan
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+                      <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
                         {services.map((srv) => (
                           <button
                             key={srv.id}

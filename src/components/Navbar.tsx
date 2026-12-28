@@ -55,7 +55,7 @@ export const MENU_ITEMS: {
     id: "karya",
     label: "Karya & Jasa",
     mobileLabel: "Karya",
-    description: "Portofolio & Jasa Pembuatan Web",
+    description: "Portofolio, Jasa Web & Editor",
     icon: FolderKanban,
   },
   {

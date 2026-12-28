@@ -159,25 +159,25 @@ export const cvData: CvData = {
     fullName: "Syaifullah Asshadiq",
     shortName: "Syaifullah",
     nickname: "Bang Ipul / Shadiqzx",
-    role: "Content Media, Graphic Designer & Web Developer",
+    role: "Editor Foto/Video, Graphic Designer & Web Developer",
     subRoles: [
+      "Editor Online / Offline (Terjun Langsung)",
+      "Siap Remote Work: Desain & Video",
       "Jasa Pembuatan Website",
-      "Spesialis Konten Media",
-      "Desainer Grafis",
+      "Eks Kreator YouTube (Shadiqzx)",
       "S1 Teknik Informatika",
-      "Kreator YouTube (Shadiqzx)",
     ],
     tagline:
-      "Menggabungkan kepekaan desain grafis, pengalaman produksi konten media sejak 2017, dan layanan pembuatan website custom untuk pernikahan, acara formal, ucapan ulang tahun, hingga bisnis komersial.",
+      "Berawal dari pengalaman sebagai YouTuber sejak 2017, kini membuka jasa editor online maupun terjun langsung (offline), siap remote working untuk desain gambar & video editing, serta jasa pembuatan website custom.",
     aboutParagraphs: [
-      "Saya Syaifullah Asshadiq (akrab disapa Bang Ipul atau dikenal secara online sebagai Shadiqzx) — seorang Desainer Grafis, Spesialis Konten Media, Web Developer, sekaligus mahasiswa S1 Teknik Informatika di STMIK Pranata Indonesia.",
-      "Saat ini saya juga membuka jasa pembuatan website custom yang responsif dan modern—mulai dari website undangan pernikahan digital, website acara formal/event, web ucapan ulang tahun interaktif, hingga website komersial & company profile untuk bisnis maupun UMKM.",
-      "Berbekal pengalaman profesional di CV. Darusyifa Internasional untuk media cetak maupun digital serta perjalanan sebagai konten kreator YouTube sejak 2017 (1,15K+ subscriber & 92K+ tayangan), saya memadukan storytelling visual dengan eksekusi teknis—mulai dari desain UI, tutorial pemrograman & SQL, hingga proyek web Laravel + IoT ESP32 (E-KASRT).",
+      "Saya Syaifullah Asshadiq (akrab disapa Bang Ipul atau dikenal secara online sebagai Shadiqzx) — seorang Graphic Designer, Editor Foto & Video, Web Developer, sekaligus mahasiswa S1 Teknik Informatika di STMIK Pranata Indonesia.",
+      "Karena dulu pernah iseng merintis channel YouTube Shadiqzx hingga memiliki 1,15K+ subscriber dan 92K+ tayangan, saat ini saya juga membuka jasa editor foto/video secara fleksibel (online maupun offline siap terjun langsung ke lokasi editing) serta siap bekerja secara remote working untuk kebutuhan desain gambar dan video editing.",
+      "Selain di bidang desain dan editing, saya juga membuka jasa pembuatan website custom (undangan pernikahan, acara formal, web ucapan ulang tahun, dan website komersial/UMKM) serta memiliki pengalaman kerja profesional di CV. Darusyifa Internasional dan proyek sistem informasi Laravel + IoT ESP32 (E-KASRT).",
     ],
     locationPublic: "Kota Bekasi, Jawa Barat, Indonesia",
     fullAddressForPrint:
       "Jl. Lumbu Tengah 9A No.366, Bojong Rawalumbu, Kec. Rawalumbu, Kota Bekasi, Jawa Barat 17116",
-    availability: "Open Jasa Pembuatan Web, Freelance & Kolaborasi",
+    availability: "Open Jasa Editor (On/Off), Remote Desain/Video & Jasa Web",
     phoneDisplay: "+62 858 1073 4801",
     whatsappUrl: "https://wa.me/6285810734801",
     email: "blackshadiqo@gmail.com",
@@ -188,19 +188,19 @@ export const cvData: CvData = {
 
   highlights: [
     {
+      label: "Jasa Editor & Remote",
+      value: "Online / Offline",
+      detail: "Siap Remote Desain Gambar, Video Editing & Terjun Langsung",
+    },
+    {
       label: "Jasa Pembuatan Web",
       value: "4 Kategori",
       detail: "Nikahan, Acara Formal, Ucapan Ultah & Komersial",
     },
     {
-      label: "Kreator Digital",
+      label: "Eks YouTuber & IT",
       value: "1.15K+ Subs",
-      detail: "46 Video & 92K+ Views di YouTube Shadiqzx",
-    },
-    {
-      label: "Pendidikan & Karya",
-      value: "S1 TI • E-KASRT",
-      detail: "9 Sertifikat & Proyek Smart RT IoT",
+      detail: "92K+ Views Shadiqzx, E-KASRT IoT & 9 Sertifikat",
     },
   ],
 
@@ -249,6 +249,28 @@ export const cvData: CvData = {
       features: ["Company Profile / Katalog", "CTA Order WhatsApp", "SEO Friendly", "Responsif Semua Layar"],
       accentColor: "#38BDF8",
     },
+    {
+      id: "srv-editor",
+      shortTitle: "Editor On/Off",
+      title: "Jasa Editor Video & Foto (Online / Offline)",
+      badge: "Terjun Langsung",
+      inquiryLabel: "Jasa Editor Online / Offline",
+      summary:
+        "Berbekal pengalaman sebagai YouTuber sejak 2017, membuka jasa editing video & foto baik secara online maupun siap terjun langsung ke lokasi (offline).",
+      features: ["Editing Online / Offline", "Siap Terjun Langsung", "Video YouTube / Reels", "Retouching Foto"],
+      accentColor: "#A78BFA",
+    },
+    {
+      id: "srv-remote-creative",
+      shortTitle: "Remote Desain/Video",
+      title: "Remote Working — Desain Gambar & Video Editing",
+      badge: "Siap Remote",
+      inquiryLabel: "Remote Working Desain Gambar & Video Editing",
+      summary:
+        "Siap bergabung secara remote working untuk tim, agensi, kreator, maupun UMKM dalam produksi desain gambar/grafis dan video editing yang konsisten.",
+      features: ["Siap Remote Working", "Desain Gambar / Grafis", "Video Editing", "Fleksibel & Responsif"],
+      accentColor: "#34D399",
+    },
   ],
 
   galleryPhotos: [
@@ -276,6 +298,20 @@ export const cvData: CvData = {
   ],
 
   experiences: [
+    {
+      id: "exp-freelance-creative",
+      role: "Jasa Editor (Online/Offline) & Remote Desain/Video",
+      company: "Layanan Independen — Siap Remote & Terjun Langsung",
+      period: "Sekarang (Open Order)",
+      type: "Remote / On-Site",
+      summary:
+        "Berangkat dari hobi menjadi YouTuber sejak 2017, kini membuka jasa editing foto & video secara online maupun siap terjun langsung ke lokasi (offline), serta siap bekerja remote untuk desain gambar dan video editing.",
+      highlights: [
+        "Melayani jasa editing video (YouTube, Reels/Shorts, dokumentasi) dan editing foto secara online maupun offline datang langsung ke lokasi.",
+        "Siap remote working penuh/paruh waktu untuk kebutuhan desain gambar/grafis dan video editing bagi kreator, UMKM, maupun perusahaan.",
+      ],
+      tags: ["Editor Online/Offline", "Terjun Langsung", "Remote Desain Gambar", "Remote Video Editing"],
+    },
     {
       id: "exp-freelance-web",
       role: "Freelance Web Developer — Jasa Pembuatan Website",
@@ -335,17 +371,17 @@ export const cvData: CvData = {
     },
     {
       id: "exp-youtube-creator",
-      role: "Content Creator & Video Producer",
+      role: "Eks YouTuber, Content Creator & Video Editor",
       company: "YouTube Channel Shadiqzx",
-      period: "2017 – Sekarang",
+      period: "2017 – Sekarang (Eks Aktif)",
       type: "Personal Brand",
       summary:
-        "Memproduksi 46+ konten video mulai dari showcase kreatif, short movie, hingga tutorial pemrograman & dokumentasi proyek Teknik Informatika dengan total 92.000+ tayangan.",
+        "Memulai iseng sebagai YouTuber sejak 2017 dengan memproduksi 46+ video mulai dari showcase kreatif, short movie, hingga tutorial pemrograman & dokumentasi dengan total 92.000+ tayangan—menjadi bekal utama dalam jasa editing saat ini.",
       highlights: [
         "Mengembangkan channel hingga 1.150+ subscriber dan 92.130+ total tayangan organik.",
         "Membuat tutorial teknis (Visual Basic & SQL Server, demo E-KASRT Laravel) serta video dokumentasi kuliah (KPL PT TVRI & PT INTI Bandung).",
       ],
-      tags: ["YouTube", "Video Editing", "Storytelling", "Tutorial IT"],
+      tags: ["Eks YouTuber", "Video Editing", "Storytelling", "Tutorial IT"],
     },
   ],
 
@@ -384,14 +420,14 @@ export const cvData: CvData = {
       level: "Mahir",
       category: "Kreatif & Media",
       description:
-        "Perancangan visual komunikasi untuk kebutuhan media cetak maupun konten digital.",
+        "Siap untuk remote working maupun freelance: perancangan desain gambar promosi, poster, thumbnail, dan materi visual media cetak maupun digital.",
     },
     {
       name: "Editing Foto & Konten Video",
       level: "Mahir",
       category: "Kreatif & Media",
       description:
-        "Retouching foto, penyesuaian warna, serta produksi & pengeditan video untuk YouTube dan media sosial.",
+        "Berpengalaman dari masa menjadi YouTuber; menerima jasa editor online maupun offline (terjun langsung) serta siap remote working untuk retouching foto & video editing.",
     },
     {
       name: "Produksi Konten Media",

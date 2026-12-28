@@ -22,9 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = "https://shadiqzx.github.io";
 const siteTitle =
-  "Syaifullah Asshadiq — Digital CV & Jasa Pembuatan Website";
+  "Syaifullah Asshadiq — Digital CV, Editor Video/Desain & Jasa Website";
 const siteDescription =
-  "Curriculum Vitae Digital interaktif milik Syaifullah Asshadiq (Shadiqzx / Bang Ipul) — Content Media, Desainer Grafis, Web Developer, dan Jasa Pembuatan Website (Nikahan, Acara Formal, Web Ucapan Ultah & Komersial).";
+  "Curriculum Vitae Digital interaktif milik Syaifullah Asshadiq (Shadiqzx / Bang Ipul) — Jasa Editor Foto & Video (Online/Offline Terjun Langsung), Siap Remote Working Desain Gambar & Video Editing, serta Jasa Pembuatan Website (Nikahan, Acara Formal, Web Ucapan Ultah & Komersial).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,14 +36,15 @@ export const metadata: Metadata = {
     "poelnextdoor",
     "Bang Ipul",
     "CV Syaifullah Asshadiq",
+    "Jasa Editor Video Online Offline",
+    "Remote Desain Gambar",
+    "Remote Video Editing",
     "Jasa Pembuatan Website",
     "Website Undangan Pernikahan",
     "Website Acara Formal",
     "Web Ucapan Ultah",
     "Website Komersial",
     "Digital CV",
-    "Desainer Grafis Bekasi",
-    "E-KASRT",
   ],
   authors: [{ name: "Syaifullah Asshadiq", url: siteUrl }],
   creator: "Syaifullah Asshadiq",

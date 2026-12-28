@@ -14,6 +14,8 @@ import {
   Gift,
   Store,
   MessageCircle,
+  Film,
+  Laptop,
 } from "lucide-react";
 import { cvData, ProjectCategory, ProjectItem } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
@@ -24,6 +26,8 @@ const serviceIcons: Record<string, React.ComponentType<{ className?: string }>> 
   "srv-formal": CalendarCheck,
   "srv-birthday": Gift,
   "srv-commercial": Store,
+  "srv-editor": Film,
+  "srv-remote-creative": Laptop,
 };
 
 const categories: ProjectCategory[] = [
@@ -72,8 +76,9 @@ export function PortfolioSection({ onOrderService }: PortfolioSectionProps) {
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#9fb4c7]">
             Layanan pembuatan website custom (nikahan, acara formal, ucapan
-            ulang tahun, dan komersial) serta proyek pilihan web, IoT, konten
-            YouTube, dan desain grafis.
+            ulang tahun, dan komersial), jasa editor online/offline terjun
+            langsung, remote working desain gambar &amp; video editing, serta
+            portofolio proyek pilihan.
           </p>
         </div>
 
@@ -96,24 +101,24 @@ export function PortfolioSection({ onOrderService }: PortfolioSectionProps) {
         </div>
       </div>
 
-      {/* Jasa Pembuatan Website Showcase */}
+      {/* Jasa Pembuatan Website, Editor & Remote Work Showcase */}
       <div className="glass-surface mt-8 rounded-3xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/35 bg-cyan-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-200">
               <Globe className="h-3.5 w-3.5" />
-              Open Order • Jasa Pembuatan Website
+              Open Order • Jasa Web, Editor &amp; Remote Work
             </span>
             <h3 className="mt-2 font-[family-name:var(--font-space)] text-xl font-bold text-[#faf6ee]">
-              Pilihan Layanan Website Custom
+              Pilihan Layanan Website, Editing &amp; Remote Kreatif
             </h3>
           </div>
           <span className="text-xs text-[#9fb4c7]">
-            Desain responsif desktop &amp; HP • Konsultasi via WhatsApp
+            Online / Offline Terjun Langsung • Siap Remote Work
           </span>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cvData.services.map((srv) => {
             const Icon = serviceIcons[srv.id] || Globe;
             return (

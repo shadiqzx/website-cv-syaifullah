@@ -175,9 +175,9 @@ export function ContactSection({
     e.preventDefault();
     const isWebOrder = activeTopic !== GENERAL_TOPIC;
     const defaultBody = isWebOrder
-      ? `Saya tertarik memesan jasa pembuatan ${activeTopic}. Boleh info detail paket & estimasi pengerjaannya?`
+      ? `Saya tertarik bekerja sama / memesan layanan ${activeTopic}. Boleh info detail jadwal & estimasinya?`
       : "Saya tertarik berdiskusi mengenai profil CV kamu.";
-    const topicPrefix = isWebOrder ? `[Minat Jasa: ${activeTopic}] ` : "";
+    const topicPrefix = isWebOrder ? `[Minat Layanan: ${activeTopic}] ` : "";
     const text = `Halo ${profile.shortName}, saya ${
       senderName.trim() || "rekan/klien"
     }. ${topicPrefix}${messageText.trim() || defaultBody}`;
@@ -205,10 +205,10 @@ export function ContactSection({
               Siap Berkolaborasi untuk Proyek atau Tim Anda
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9fb4c7]">
-              Silakan hubungi saya melalui email atau WhatsApp untuk memesan
-              jasa pembuatan website (nikahan, acara formal, ucapan ultah,
-              komersial), kebutuhan desain grafis, konten media, maupun posisi
-              kerja/magang.
+              Silakan hubungi saya melalui email atau WhatsApp untuk kerja
+              remote (desain gambar &amp; video editing), jasa editor online
+              maupun terjun langsung (offline), pembuatan website custom,
+              maupun kesempatan kerja/magang.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -335,7 +335,7 @@ export function ContactSection({
               <div className="mt-5 space-y-4">
                 <div>
                   <span className="mb-1.5 block text-xs font-medium text-[#d4e1ec]">
-                    Pilih Kebutuhan / Layanan Website
+                    Pilih Kebutuhan / Jasa / Remote Work
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {topicOptions.map((topic) => {
