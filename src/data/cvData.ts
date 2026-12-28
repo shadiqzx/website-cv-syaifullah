@@ -500,6 +500,18 @@ export const cvData: CvData = {
       image: "/images/certificates/merdeka-siber-bug-bounty-2026.jpg",
     },
     {
+      id: "cert-unida-k3-2025",
+      title: "Seminar Nasional K3: Penguatan Budaya K3 Berkelanjutan",
+      issuer: "Program Studi K3 Universitas Darussalam Gontor (UNIDA)",
+      year: "2025",
+      date: "02 Desember 2025",
+      certificateId: "51/UNIDA/F.6-s/KM/V/1447",
+      category: "Prestasi & Kampus",
+      description:
+        "Sertifikat penghargaan sebagai peserta pada Seminar Nasional K3 bertema 'Penguatan Budaya K3 Berkelanjutan Menuju Lingkungan Kerja yang Aman dan Produktif'.",
+      image: "/images/certificates/unida-k3-seminar-2025.jpg",
+    },
+    {
       id: "cert-stmik-pkkmb-2025",
       title: "Pengenalan Kehidupan Kampus Bagi Mahasiswa Baru (PKKMB)",
       issuer: "STMIK Pranata Indonesia",

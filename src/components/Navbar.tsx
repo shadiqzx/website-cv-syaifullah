@@ -61,7 +61,7 @@ export const MENU_ITEMS: {
     id: "sertifikat",
     label: "Sertifikat",
     mobileLabel: "Sertifikat",
-    description: "8 Sertifikat & Prestasi",
+    description: `${cvData.certificates.length} Sertifikat & Prestasi`,
     icon: Award,
   },
   {
