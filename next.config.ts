@@ -1,13 +1,13 @@
 import type { NextConfig } from "next";
 
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const repoBasePath = "/website-cv-syaifullah";
+const repoBasePath = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   ...(isGithubPages
     ? {
         output: "export",
-        basePath: repoBasePath,
+        ...(repoBasePath ? { basePath: repoBasePath } : {}),
         trailingSlash: true,
         images: {
           unoptimized: true,

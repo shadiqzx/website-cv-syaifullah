@@ -391,7 +391,7 @@ export const cvData: CvData = {
         "Portofolio CV interaktif dengan objek 3D WebGL (Three.js), kartu ID Pass putar 3D, galeri sertifikat dengan zoom modal, Mode HR Ringkas siap cetak PDF, dan pipeline CI/CD GitHub Actions.",
       tools: ["Next.js", "TypeScript", "Three.js", "Framer Motion", "Tailwind CSS"],
       accentColor: "#38BDF8",
-      liveUrl: "https://github.com/shadiqzx/website-cv-syaifullah",
+      liveUrl: "https://shadiqzx.github.io/",
     },
     {
       id: "proj-slot-design",

@@ -36,7 +36,13 @@ jobs:
       - name: Build static site for GitHub Pages
         env:
           GITHUB_PAGES: "true"
-        run: npm run build
+        run: |
+          if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+            export PAGES_BASE_PATH=""
+          else
+            export PAGES_BASE_PATH="/${{ github.event.repository.name }}"
+          fi
+          npm run build
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
