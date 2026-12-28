@@ -23,7 +23,7 @@ export interface EducationItem {
 export interface SkillItem {
   name: string;
   level: SkillLevel;
-  category: "Kreatif & Media" | "Teknologi & IT" | "Bahasa";
+  category: "Kreatif & Media" | "Teknologi & IT" | "F&B & Operasional" | "Bahasa";
   description: string;
 }
 
@@ -243,6 +243,21 @@ export const cvData: CvData = {
       tags: ["Desain Grafis", "Editing Foto", "Media Cetak"],
     },
     {
+      id: "exp-warung-domoro",
+      role: "Spesialis Bagian Dapur & Penyaji Makanan (F&B)",
+      company: "Warung Domoro — Area United Tractors",
+      period: "6 Bulan",
+      type: "F&B / Operasional",
+      summary:
+        "Bertugas di bagian dapur dan penyajian makanan (Food & Beverage) selama 6 bulan di Warung Domoro, area United Tractors.",
+      highlights: [
+        "Membantu persiapan bahan makanan serta proses memasak menu harian sederhana.",
+        "Menyajikan makanan kepada pelanggan secara rapi, cepat, dan ramah.",
+        "Menjaga kebersihan area dapur, peralatan masak, dan meja penyajian.",
+      ],
+      tags: ["F&B", "Bagian Dapur", "Penyaji Makanan"],
+    },
+    {
       id: "exp-youtube-creator",
       role: "Content Creator & Video Producer",
       company: "YouTube Channel Shadiqzx",
@@ -322,6 +337,20 @@ export const cvData: CvData = {
       category: "Teknologi & IT",
       description:
         "Integrasi mikrokontroler ESP32 RFID (Web Serial), Visual Basic + SQL, serta dasar jaringan komputer.",
+    },
+    {
+      name: "Memasak & Persiapan Dapur",
+      level: "Menengah",
+      category: "F&B & Operasional",
+      description:
+        "Keahlian memasak harian pada umumnya, menyiapkan bahan masakan, serta menjaga kebersihan dapur.",
+    },
+    {
+      name: "Penyajian Makanan (F&B)",
+      level: "Menengah",
+      category: "F&B & Operasional",
+      description:
+        "Menata dan menyajikan makanan dengan rapi serta melayani pelanggan dengan baik.",
     },
     {
       name: "Bahasa Indonesia",
