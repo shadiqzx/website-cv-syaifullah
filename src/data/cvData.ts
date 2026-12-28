@@ -113,6 +113,7 @@ export interface CvData {
     email: string;
     avatarImage: string;
     outdoorPortraitImage: string;
+    logoImage: string;
   };
   highlights: { label: string; value: string; detail: string }[];
   services: ServiceItem[];
@@ -182,6 +183,7 @@ export const cvData: CvData = {
     email: "blackshadiqo@gmail.com",
     avatarImage: "/images/social/profile-formal.jpg",
     outdoorPortraitImage: "/images/social/portrait-outdoor.webp",
+    logoImage: "/images/logo-sa.webp",
   },
 
   highlights: [

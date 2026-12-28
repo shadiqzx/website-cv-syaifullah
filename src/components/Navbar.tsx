@@ -13,6 +13,7 @@ import {
   Mail,
 } from "lucide-react";
 import { cvData } from "@/data/cvData";
+import { ProtectedImage } from "./ProtectedImage";
 
 export type MenuId =
   | "beranda"
@@ -101,8 +102,14 @@ export function Navbar({
           }}
           className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-left font-[family-name:var(--font-space)] text-lg font-bold tracking-tight"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-cyan-400 text-sm font-extrabold text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition group-hover:scale-105">
-            {cvData.profile.brandMark}
+          <span className="flex h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-cyan-300/40 bg-[#090d19] shadow-[0_0_20px_rgba(34,211,238,0.3)] transition group-hover:scale-105 group-hover:border-amber-300/70 sm:h-10 sm:w-10">
+            <ProtectedImage
+              src={cvData.profile.logoImage}
+              alt={`${cvData.profile.fullName} — Logo ${cvData.profile.brandMark}`}
+              maxRenderWidth={128}
+              className="h-full w-full"
+              imgClassName="h-full w-full object-cover"
+            />
           </span>
           <span className="text-sm text-white sm:text-base lg:hidden xl:inline">
             {cvData.profile.fullName}

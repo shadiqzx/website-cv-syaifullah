@@ -103,14 +103,13 @@ export function HeroIdCard({ gyro }: HeroIdCardProps) {
                           imgClassName="h-full w-full object-cover object-[50%_20%]"
                         />
                       ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-slate-900/70">
-                          <span className="font-[family-name:var(--font-space)] text-2xl font-bold tracking-tight text-amber-400">
-                            SA
-                          </span>
-                          <span className="text-[9px] uppercase tracking-widest text-slate-300">
-                            Studio
-                          </span>
-                        </div>
+                        <ProtectedImage
+                          src={profile.logoImage}
+                          alt="Logo SA"
+                          maxRenderWidth={160}
+                          className="h-full w-full"
+                          imgClassName="h-full w-full object-cover"
+                        />
                       )}
                     </div>
                   </div>
@@ -156,9 +155,20 @@ export function HeroIdCard({ gyro }: HeroIdCardProps) {
                   <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300" />
                   <span>Open Jasa Web &amp; Collab</span>
                 </div>
-                <span className="font-[family-name:var(--font-jetbrains)] text-[11px] font-semibold text-amber-300">
-                  @SHADIQZX
-                </span>
+                <div className="flex items-center gap-2">
+                  <div className="h-6 w-6 overflow-hidden rounded-lg border border-cyan-300/40 bg-[#090d19] shadow-sm">
+                    <ProtectedImage
+                      src={profile.logoImage}
+                      alt="Logo SA"
+                      maxRenderWidth={96}
+                      className="h-full w-full"
+                      imgClassName="h-full w-full object-cover"
+                    />
+                  </div>
+                  <span className="font-[family-name:var(--font-jetbrains)] text-[11px] font-semibold text-amber-300">
+                    @SHADIQZX
+                  </span>
+                </div>
               </div>
 
               {showGyroControl && gyro && (

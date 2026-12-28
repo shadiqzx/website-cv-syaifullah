@@ -50,6 +50,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${siteUrl}/`,
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/images/logo-sa.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/images/logo-sa.png",
+  },
   openGraph: {
     type: "profile",
     locale: "id_ID",
