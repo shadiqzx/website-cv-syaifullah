@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderKanban, ExternalLink, Eye, X, Layers } from "lucide-react";
-import { cvData, ProjectCategory, ProjectItem, withBasePath } from "@/data/cvData";
+import { cvData, ProjectCategory, ProjectItem } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
+import { ProtectedImage } from "./ProtectedImage";
 
 const categories: ProjectCategory[] = [
   "Semua",
@@ -20,6 +21,15 @@ export function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedProject]);
 
   const filteredProjects =
     activeCategory === "Semua"
@@ -38,8 +48,8 @@ export function PortfolioSection() {
             Etalase Proyek Kreatif &amp; Digital
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#9fb4c7]">
-            Struktur modular siap diisi karya desain grafis, konten media, hasil
-            editing foto, hingga proyek Teknik Informatika.
+            Proyek pilihan dari pengembangan web, sistem IoT, konten YouTube,
+            serta slot desain grafis.
           </p>
         </div>
 
@@ -53,7 +63,7 @@ export function PortfolioSection() {
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 activeCategory === cat
                   ? "bg-[#f2b705] text-[#0b1620] shadow-md shadow-[#f2b705]/20"
-                  : "border border-white/15 bg-white/[0.06] text-slate-300 backdrop-blur-md hover:border-white/30 hover:text-white"
+                  : "border border-white/15 bg-white/[0.06] text-slate-300 hover:border-white/30 hover:text-white"
               }`}
             >
               {cat}
@@ -63,28 +73,28 @@ export function PortfolioSection() {
       </div>
 
       {/* Project 3D Tilt Cards */}
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         {filteredProjects.map((project, idx) => (
           <motion.div
             key={project.id}
-            layout
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, delay: idx * 0.06 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: idx * 0.04 }}
           >
             <TiltCard
               glowColor={`${project.accentColor}28`}
               className="glass-surface group h-full rounded-3xl p-6"
             >
               {/* Visual Preview Area */}
-              <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0e1d2b] to-[#173046]">
+              <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/90 to-slate-800/70">
                 {project.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={withBasePath(project.image)}
+                  <ProtectedImage
+                    src={project.image}
                     alt={project.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    watermarkText="@SHADIQZX"
+                    maxRenderWidth={640}
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover object-[50%_20%] transition duration-500 group-hover:scale-105"
                   />
                 ) : (
                   <div className="flex flex-col items-center px-6 text-center">
@@ -103,14 +113,14 @@ export function PortfolioSection() {
                 )}
 
                 <span
-                  className="absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold text-[#0b1620]"
+                  className="absolute left-3 top-3 z-20 rounded-full px-3 py-1 text-[11px] font-bold text-[#0b1620]"
                   style={{ backgroundColor: project.accentColor }}
                 >
                   {project.category}
                 </span>
 
                 {project.isTemplate && (
-                  <span className="absolute right-3 top-3 rounded-full border border-dashed border-white/30 bg-[#0b1620]/80 px-2.5 py-1 text-[10px] font-medium text-[#faf6ee]">
+                  <span className="absolute right-3 top-3 z-20 rounded-full border border-dashed border-white/30 bg-[#0b1620]/80 px-2.5 py-1 text-[10px] font-medium text-[#faf6ee]">
                     Template Awal
                   </span>
                 )}
@@ -176,14 +186,14 @@ export function PortfolioSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           >
             <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
+              exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-3xl border border-white/15 bg-[#122332] p-6 shadow-2xl"
+              className="glass-surface w-full max-w-xl rounded-3xl bg-slate-900/90 p-6 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -200,6 +210,7 @@ export function PortfolioSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
+                  aria-label="Tutup detail proyek"
                   className="rounded-xl border border-white/15 p-2 text-[#9fb4c7] hover:text-[#faf6ee]"
                 >
                   <X className="h-4 w-4" />
@@ -207,12 +218,14 @@ export function PortfolioSection() {
               </div>
 
               {selectedProject.image && (
-                <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1620]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={withBasePath(selectedProject.image)}
+                <div className="mt-4 h-56 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1620]">
+                  <ProtectedImage
+                    src={selectedProject.image}
                     alt={selectedProject.title}
-                    className="max-h-64 w-full object-cover"
+                    watermarkText="@SHADIQZX"
+                    maxRenderWidth={800}
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover object-[50%_20%]"
                   />
                 </div>
               )}

@@ -10,10 +10,10 @@ interface ThreeCanvasProps {
 }
 
 /**
- * High-Definition Physically Based Rendering (PBR) 3D Hero Scene:
- * - RoomEnvironment + PMREMGenerator studio HDR reflections
- * - ACESFilmicToneMapping + high pixel-ratio anti-aliased rendering
- * - Transmissive iridescent glass TorusKnot + luminous energy core + brushed gold & chrome PBR rings
+ * Lag-free High-Definition PBR 3D Hero Scene:
+ * - RoomEnvironment + PMREMGenerator HDR studio IBL reflections
+ * - ACESFilmicToneMapping + optimized single-pass iridescent PBR glass (zero transmission backbuffer lag)
+ * - Auto-pauses when tab hidden or offscreen via IntersectionObserver
  */
 export function ThreeCanvas({
   wireframeMode = false,
@@ -34,6 +34,9 @@ export function ThreeCanvas({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const isSmallScreen =
+      typeof window !== "undefined" && window.innerWidth < 768;
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -45,8 +48,9 @@ export function ThreeCanvas({
       return;
     }
 
-    // HD Rendering & Filmic Tone Mapping
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    // Sharp HD rendering without GPU fill-rate stalls
+    const maxDpr = isSmallScreen ? 1.35 : 1.75;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -56,7 +60,7 @@ export function ThreeCanvas({
 
     const scene = new THREE.Scene();
 
-    // Generate true HDR studio IBL reflections for PBR glass & metals
+    // True studio HDR environment map for realistic PBR reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     pmremGenerator.compileEquirectangularShader();
     const roomEnv = new RoomEnvironment();
@@ -72,8 +76,8 @@ export function ThreeCanvas({
     );
     camera.position.set(0, 0, 8.4);
 
-    // Multi-point studio lights
-    const ambientLight = new THREE.AmbientLight(0xf8fafc, 0.55);
+    // Studio lights
+    const ambientLight = new THREE.AmbientLight(0xf8fafc, 0.6);
     scene.add(ambientLight);
 
     const keyGoldLight = new THREE.PointLight(0xfbbf24, 28, 26);
@@ -84,49 +88,49 @@ export function ThreeCanvas({
     rimCyanLight.position.set(-4.5, -2.2, 4.0);
     scene.add(rimCyanLight);
 
-    const fillVioletLight = new THREE.PointLight(0x818cf8, 22, 24);
+    const fillVioletLight = new THREE.PointLight(0x818cf8, 20, 24);
     fillVioletLight.position.set(0, 4.5, -3.5);
     scene.add(fillVioletLight);
 
     const studioGroup = new THREE.Group();
     scene.add(studioGroup);
 
-    // 1. Central HD PBR Crystal Iridescent Glass Sculpture
-    const knotGeo = new THREE.TorusKnotGeometry(1.16, 0.34, 220, 42, 2, 3);
+    // 1. Single-pass PBR Iridescent Crystal Glass TorusKnot (60 FPS smooth)
+    const knotGeo = new THREE.TorusKnotGeometry(1.16, 0.34, 128, 26, 2, 3);
     const knotMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe0f2fe,
-      metalness: 0.04,
-      roughness: 0.07,
-      transmission: 0.9,
-      thickness: 1.5,
-      ior: 1.52,
+      color: 0xbae6fd,
+      metalness: 0.14,
+      roughness: 0.06,
+      transparent: true,
+      opacity: 0.42,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      iridescence: 0.9,
-      iridescenceIOR: 1.32,
-      envMapIntensity: 1.9,
+      clearcoatRoughness: 0.04,
+      iridescence: 0.95,
+      iridescenceIOR: 1.35,
+      envMapIntensity: 2.1,
+      depthWrite: false,
       wireframe: wireframeRef.current,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     studioGroup.add(knotMesh);
 
-    // 2. Luminous Inner Crystal Core visible through refracting glass
+    // 2. Luminous Inner Crystal Core visible through translucent glass
     const coreGeo = new THREE.IcosahedronGeometry(0.48, 2);
     const coreMat = new THREE.MeshPhysicalMaterial({
       color: 0xf59e0b,
       emissive: 0xf59e0b,
-      emissiveIntensity: 0.9,
+      emissiveIntensity: 0.95,
       metalness: 0.85,
       roughness: 0.12,
       clearcoat: 1.0,
-      envMapIntensity: 1.6,
+      envMapIntensity: 1.7,
       wireframe: wireframeRef.current,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     studioGroup.add(coreMesh);
 
     // 3. Brushed Gold PBR Orbital Ring
-    const ring1Geo = new THREE.TorusGeometry(2.38, 0.042, 32, 160);
+    const ring1Geo = new THREE.TorusGeometry(2.38, 0.042, 24, 110);
     const ring1Mat = new THREE.MeshPhysicalMaterial({
       color: 0xfbbf24,
       metalness: 1.0,
@@ -142,7 +146,7 @@ export function ThreeCanvas({
     studioGroup.add(ring1);
 
     // 4. Polished Cyan Chrome PBR Ring
-    const ring2Geo = new THREE.TorusGeometry(2.92, 0.026, 32, 160);
+    const ring2Geo = new THREE.TorusGeometry(2.92, 0.026, 24, 110);
     const ring2Mat = new THREE.MeshPhysicalMaterial({
       color: 0x22d3ee,
       metalness: 1.0,
@@ -156,7 +160,7 @@ export function ThreeCanvas({
     ring2.rotation.z = Math.PI * 0.22;
     studioGroup.add(ring2);
 
-    // 5. Smooth High-Poly PBR Glass & Metallic Satellites
+    // 5. Smooth PBR Glass & Metallic Satellites
     const satellites: {
       mesh: THREE.Mesh;
       radius: number;
@@ -167,7 +171,7 @@ export function ThreeCanvas({
 
     const satSpecs = [
       {
-        geo: new THREE.SphereGeometry(0.24, 48, 48),
+        geo: new THREE.SphereGeometry(0.24, 28, 28),
         mat: new THREE.MeshPhysicalMaterial({
           color: 0xfbbf24,
           metalness: 1.0,
@@ -181,16 +185,16 @@ export function ThreeCanvas({
         yAmp: 0.52,
       },
       {
-        geo: new THREE.SphereGeometry(0.3, 48, 48),
+        geo: new THREE.SphereGeometry(0.3, 28, 28),
         mat: new THREE.MeshPhysicalMaterial({
           color: 0x67e8f9,
-          metalness: 0.05,
+          metalness: 0.15,
           roughness: 0.05,
-          transmission: 0.92,
-          thickness: 0.9,
-          ior: 1.48,
+          transparent: true,
+          opacity: 0.58,
+          clearcoat: 1.0,
           iridescence: 1.0,
-          envMapIntensity: 1.8,
+          envMapIntensity: 2.0,
         }),
         radius: 3.02,
         speed: -0.38,
@@ -212,7 +216,7 @@ export function ThreeCanvas({
         yAmp: 0.58,
       },
       {
-        geo: new THREE.SphereGeometry(0.18, 40, 40),
+        geo: new THREE.SphereGeometry(0.18, 24, 24),
         mat: new THREE.MeshPhysicalMaterial({
           color: 0xf8fafc,
           metalness: 0.95,
@@ -240,8 +244,8 @@ export function ThreeCanvas({
       });
     });
 
-    // 6. Luminous HD Particle Dust
-    const particleCount = 180;
+    // 6. Particle Dust (lightweight count)
+    const particleCount = isSmallScreen ? 60 : 100;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 16;
@@ -255,7 +259,7 @@ export function ThreeCanvas({
     );
     const particleMat = new THREE.PointsMaterial({
       color: 0xbae6fd,
-      size: 0.042,
+      size: 0.045,
       transparent: true,
       opacity: 0.55,
     });
@@ -266,6 +270,7 @@ export function ThreeCanvas({
     const currentPointer = { x: 0, y: 0 };
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (isSmallScreen) return;
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1);
@@ -286,9 +291,16 @@ export function ThreeCanvas({
     resizeObserver.observe(container);
 
     let frameId = 0;
+    let isVisible = true;
+    let isDocumentVisible = !document.hidden;
     const clock = new THREE.Clock();
 
-    const animate = () => {
+    const renderFrame = () => {
+      if (!isVisible || !isDocumentVisible) {
+        frameId = 0;
+        return;
+      }
+
       const elapsed = clock.getElapsedTime();
 
       const wf = wireframeRef.current;
@@ -331,13 +343,37 @@ export function ThreeCanvas({
       }
 
       renderer.render(scene, camera);
-      frameId = requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(renderFrame);
     };
 
-    animate();
+    const startLoop = () => {
+      if (!frameId && isVisible && isDocumentVisible) {
+        clock.start();
+        frameId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      isDocumentVisible = !document.hidden;
+      if (isDocumentVisible) startLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(frameId);
+      if (frameId) cancelAnimationFrame(frameId);
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
 

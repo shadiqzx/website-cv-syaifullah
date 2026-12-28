@@ -91,7 +91,7 @@ export function Navbar({
   };
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-white/15 bg-slate-950/65 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
+    <header className="no-print sticky top-0 z-50 border-b border-white/15 bg-slate-950/75 shadow-[0_8px_28px_rgba(0,0,0,0.45)] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <button
           type="button"
@@ -115,7 +115,7 @@ export function Navbar({
         {!quickCvMode && (
           <nav
             aria-label="Menu utama"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/15 bg-white/[0.06] p-1 shadow-inner backdrop-blur-xl lg:flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/15 bg-white/[0.06] p-1 shadow-inner lg:flex"
           >
             {MENU_ITEMS.map((item) => {
               const isActive = activeMenu === item.id;
@@ -142,7 +142,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleQuickCv}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold backdrop-blur-md transition ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold transition ${
               quickCvMode
                 ? "border-cyan-300/60 bg-cyan-400/20 text-cyan-200"
                 : "border-white/20 bg-white/[0.08] text-white hover:border-cyan-300/50 hover:text-cyan-200"
@@ -189,7 +189,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Navigasi menu mobile"
-      className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-white/20 bg-slate-950/80 px-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-12px_40px_rgba(0,0,0,0.6)] backdrop-blur-2xl lg:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-white/20 bg-slate-950/85 px-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md lg:hidden"
     >
       <div className="mx-auto grid max-w-lg grid-cols-6 gap-1">
         {MENU_ITEMS.map((item) => {

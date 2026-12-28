@@ -3,11 +3,12 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, Layers, Sparkles, MapPin, Camera, ArrowUpRight } from "lucide-react";
-import { cvData, withBasePath } from "@/data/cvData";
+import { cvData } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
+import { ProtectedImage } from "./ProtectedImage";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -18,9 +19,8 @@ export function AboutSection() {
     <section id="tentang" className="relative mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-10">
       <motion.div
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
+        animate="visible"
+        transition={{ duration: 0.3 }}
         variants={fadeUp}
         className="mb-10"
       >
@@ -37,9 +37,8 @@ export function AboutSection() {
         {/* Main Bio Bento */}
         <motion.div
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.08 }}
+          animate="visible"
+          transition={{ duration: 0.3, delay: 0.05 }}
           variants={fadeUp}
           className="lg:col-span-7"
         >
@@ -76,9 +75,8 @@ export function AboutSection() {
             <motion.div
               key={item.label}
               initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: 0.12 + idx * 0.08 }}
+              animate="visible"
+              transition={{ duration: 0.3, delay: 0.06 + idx * 0.04 }}
               variants={fadeUp}
             >
               <TiltCard
@@ -102,13 +100,12 @@ export function AboutSection() {
         </div>
       </div>
 
-      {/* Curated Social Photos Bento Strip */}
+      {/* Curated Protected Social Photos Bento Strip */}
       {galleryPhotos.length > 0 && (
         <motion.div
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          animate="visible"
+          transition={{ duration: 0.35, delay: 0.1 }}
           variants={fadeUp}
           className="glass-surface mt-6 rounded-3xl p-6"
         >
@@ -137,12 +134,13 @@ export function AboutSection() {
                 className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b1620]"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={withBasePath(photo.src)}
+                  <ProtectedImage
+                    src={photo.src}
                     alt={photo.caption}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[50%_25%] transition duration-500 group-hover:scale-105"
+                    watermarkText="@POELNEXTDOOR"
+                    maxRenderWidth={600}
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover object-[50%_25%] transition duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
@@ -172,11 +170,10 @@ export function TimelineSection() {
     >
       <motion.div
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
+        animate="visible"
+        transition={{ duration: 0.3 }}
         variants={fadeUp}
-        className="mb-12"
+        className="mb-10"
       >
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2dd4bf]">
           <Briefcase className="h-3.5 w-3.5" />
@@ -199,7 +196,7 @@ export function TimelineSection() {
                 Pengalaman Kerja
               </h3>
               <p className="text-xs text-[#9fb4c7]">
-                Riwayat peran di industri kreatif &amp; media
+                Riwayat peran di industri kreatif, F&amp;B &amp; media
               </p>
             </div>
           </div>
@@ -209,13 +206,12 @@ export function TimelineSection() {
               <motion.div
                 key={exp.id}
                 initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                animate="visible"
+                transition={{ duration: 0.3, delay: idx * 0.05 }}
                 variants={fadeUp}
                 className="relative"
               >
-                <span className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#0b1620] bg-[#f2b705] shadow-[0_0_12px_#f2b705]" />
+                <span className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#050914] bg-[#f2b705] shadow-[0_0_12px_#f2b705]" />
                 <TiltCard className="glass-surface rounded-3xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-[#f2b705]/15 px-3 py-1 font-[family-name:var(--font-jetbrains)] text-xs font-semibold text-[#f2b705]">
@@ -277,13 +273,12 @@ export function TimelineSection() {
               <motion.div
                 key={edu.id}
                 initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                animate="visible"
+                transition={{ duration: 0.3, delay: idx * 0.05 }}
                 variants={fadeUp}
                 className="relative"
               >
-                <span className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#0b1620] bg-[#2dd4bf] shadow-[0_0_12px_#2dd4bf]" />
+                <span className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#050914] bg-[#2dd4bf] shadow-[0_0_12px_#2dd4bf]" />
                 <TiltCard
                   glowColor="rgba(45, 212, 191, 0.16)"
                   className="glass-surface rounded-3xl p-6"

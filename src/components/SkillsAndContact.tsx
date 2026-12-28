@@ -53,10 +53,9 @@ export function SkillsSection() {
           return (
             <motion.div
               key={cat}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: cIdx * 0.08 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: cIdx * 0.04 }}
             >
               <TiltCard className="glass-surface h-full rounded-3xl p-6">
                 <h3 className="font-[family-name:var(--font-space)] text-lg font-bold text-[#faf6ee]">
@@ -126,12 +125,24 @@ export function SkillsSection() {
 export function ContactSection() {
   const { profile, socials } = cvData;
   const [copied, setCopied] = useState(false);
+  const [waSent, setWaSent] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [messageText, setMessageText] = useState("");
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(profile.email);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = profile.email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -144,6 +155,8 @@ export function ContactSection() {
     const text = `Halo ${profile.shortName}, saya ${
       senderName.trim() || "rekan/rekruter"
     }. ${messageText.trim() || "Saya tertarik berdiskusi mengenai profil CV kamu."}`;
+    setWaSent(true);
+    setTimeout(() => setWaSent(false), 2500);
     window.open(
       `${profile.whatsappUrl}?text=${encodeURIComponent(text)}`,
       "_blank",
@@ -332,7 +345,7 @@ export function ContactSection() {
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f2b705] px-5 py-3 text-sm font-bold text-[#0b1620] shadow-lg shadow-[#f2b705]/20 transition hover:bg-[#ffc61a]"
             >
               <Send className="h-4 w-4" />
-              Kirim Pesan ke WhatsApp
+              {waSent ? "Membuka WhatsApp..." : "Kirim Pesan ke WhatsApp"}
             </button>
           </form>
         </div>

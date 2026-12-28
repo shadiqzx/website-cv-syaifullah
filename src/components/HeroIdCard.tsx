@@ -3,11 +3,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { RotateCw, MapPin, Sparkles, Mail, Phone, CheckCircle2 } from "lucide-react";
-import { cvData, withBasePath } from "@/data/cvData";
+import { cvData } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
+import { ProtectedImage } from "./ProtectedImage";
 
 /**
- * Interactive 3D Glassmorphism Flip ID Pass Card with HD portrait & holographic bevel.
+ * Interactive 3D Glassmorphism Flip ID Pass Card with protected portrait.
  */
 export function HeroIdCard() {
   const [flipped, setFlipped] = useState(false);
@@ -22,15 +23,14 @@ export function HeroIdCard() {
       {/* Metallic Lanyard Clip */}
       <div className="mx-auto flex flex-col items-center">
         <div className="h-7 w-5 rounded-t-md bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow-[0_4px_14px_rgba(245,158,11,0.45)]" />
-        <div className="h-3 w-12 rounded-full border border-white/30 bg-white/15 shadow-inner backdrop-blur-md" />
+        <div className="h-3 w-12 rounded-full border border-white/30 bg-white/15 shadow-inner" />
       </div>
 
       <TiltCard
-        maxTilt={11}
-        glowColor="rgba(34, 211, 238, 0.28)"
-        className="mt-1 rounded-[1.85rem] border border-white/25 bg-gradient-to-br from-white/[0.15] via-slate-900/55 to-cyan-950/45 shadow-[0_28px_80px_-12px_rgba(6,182,212,0.32),0_20px_50px_-15px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.4)] backdrop-blur-2xl"
+        maxTilt={9}
+        glowColor="rgba(34, 211, 238, 0.25)"
+        className="mt-1 rounded-[1.85rem] border border-white/25 bg-gradient-to-br from-white/[0.14] via-slate-900/65 to-cyan-950/50 shadow-[0_24px_65px_-12px_rgba(6,182,212,0.28),0_18px_40px_-15px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.38)] backdrop-blur-md"
       >
-        {/* Subtle Glass Specular Top Edge */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
@@ -39,7 +39,7 @@ export function HeroIdCard() {
         <div style={{ perspective: "1200px" }} className="p-6">
           <motion.div
             animate={{ rotateY: flipped ? 180 : 0 }}
-            transition={{ duration: 0.65, type: "spring", stiffness: 180, damping: 20 }}
+            transition={{ duration: 0.55, type: "spring", stiffness: 200, damping: 22 }}
             style={{ transformStyle: "preserve-3d" }}
             className="relative min-h-[395px]"
           >
@@ -52,7 +52,7 @@ export function HeroIdCard() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-cyan-400/15 px-3 py-1 text-[11px] font-semibold text-cyan-200 backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/40 bg-cyan-400/15 px-3 py-1 text-[11px] font-semibold text-cyan-200">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300" />
                     CREATIVE PASS • 2026
                   </span>
@@ -67,17 +67,18 @@ export function HeroIdCard() {
                   </button>
                 </div>
 
-                {/* Bright HD Portrait */}
+                {/* Protected HD Portrait */}
                 <div className="mt-5 flex items-center gap-4">
-                  <div className="relative h-22 w-22 shrink-0 overflow-hidden rounded-2xl border-2 border-cyan-300/70 bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 p-0.5 shadow-[0_10px_30px_-5px_rgba(34,211,238,0.45)]">
+                  <div className="relative h-22 w-22 shrink-0 overflow-hidden rounded-2xl border-2 border-cyan-300/70 bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 p-0.5 shadow-[0_10px_28px_-5px_rgba(34,211,238,0.4)]">
                     <div className="h-full w-full overflow-hidden rounded-[14px]">
                       {hasAvatar ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={withBasePath(cardPhoto)}
+                        <ProtectedImage
+                          src={cardPhoto}
                           alt={profile.fullName}
-                          onError={() => setImgError(true)}
-                          className="h-full w-full object-cover object-[50%_20%]"
+                          maxRenderWidth={420}
+                          onErrorFallback={() => setImgError(true)}
+                          className="h-full w-full"
+                          imgClassName="h-full w-full object-cover object-[50%_20%]"
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center bg-slate-900/70">
@@ -105,8 +106,8 @@ export function HeroIdCard() {
                   </div>
                 </div>
 
-                {/* Creative Pass Focus Pills (No former company) */}
-                <div className="mt-6 space-y-2.5 rounded-2xl border border-white/15 bg-white/[0.06] p-4 shadow-inner backdrop-blur-xl">
+                {/* Creative Pass Focus Pills */}
+                <div className="mt-6 space-y-2.5 rounded-2xl border border-white/15 bg-slate-950/35 p-4 shadow-inner">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-300">Spesialisasi</span>
                     <span className="font-semibold text-white">
@@ -175,7 +176,7 @@ export function HeroIdCard() {
                     href={profile.whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] p-3.5 text-xs backdrop-blur-lg transition hover:border-cyan-300/60 hover:bg-cyan-400/15"
+                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.08] p-3.5 text-xs transition hover:border-cyan-300/60 hover:bg-cyan-400/15"
                   >
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/20 text-cyan-300">
                       <Phone className="h-4 w-4" />
@@ -192,7 +193,7 @@ export function HeroIdCard() {
 
                   <a
                     href={`mailto:${profile.email}`}
-                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] p-3.5 text-xs backdrop-blur-lg transition hover:border-amber-300/60 hover:bg-amber-400/15"
+                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.08] p-3.5 text-xs transition hover:border-amber-300/60 hover:bg-amber-400/15"
                   >
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
                       <Mail className="h-4 w-4" />
@@ -209,7 +210,7 @@ export function HeroIdCard() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-3 text-center text-[11px] text-slate-200 backdrop-blur-md">
+              <div className="rounded-xl border border-white/15 bg-white/[0.06] p-3 text-center text-[11px] text-slate-200">
                 Aktif di{" "}
                 <span className="font-semibold text-amber-300">
                   IG @poelnextdoor

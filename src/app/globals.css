@@ -29,19 +29,27 @@ body {
   overflow-x: hidden;
 }
 
-/* Crisp HD Glassmorphism Surface */
+/* Crisp & Fast HD Glassmorphism Surface (lightweight blur to avoid lag) */
 .glass-surface {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.1) 0%,
-    rgba(15, 23, 42, 0.55) 100%
+    rgba(15, 23, 42, 0.62) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 20px 50px -15px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+    0 18px 42px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Deter casual image/canvas dragging & touch long-press save */
+img,
+canvas {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 /* Subtle studio grid background */

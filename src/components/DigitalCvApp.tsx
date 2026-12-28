@@ -44,9 +44,21 @@ export function DigitalCvApp() {
     };
     const timer = window.setTimeout(syncFromHash, 0);
     window.addEventListener("hashchange", syncFromHash);
+    const handleMediaBlock = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "IMG" || target.tagName === "CANVAS")) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("contextmenu", handleMediaBlock);
+    document.addEventListener("dragstart", handleMediaBlock);
+
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("hashchange", syncFromHash);
+      document.removeEventListener("contextmenu", handleMediaBlock);
+      document.removeEventListener("dragstart", handleMediaBlock);
     };
   }, []);
 
@@ -77,18 +89,10 @@ export function DigitalCvApp() {
       ) : (
         <>
           <main className="no-print studio-grid relative flex-1 overflow-x-hidden pb-24 lg:pb-8">
-            {/* Vibrant Aurora 3D Glassmorphism Lighting Orbs */}
+            {/* Zero-lag CSS radial aurora backdrop (no expensive GPU blur filters) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-40 left-1/4 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[130px]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-10 h-[480px] w-[480px] rounded-full bg-indigo-500/20 blur-[130px]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-10 left-1/2 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-amber-400/10 blur-[130px]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_22%_12%,rgba(6,182,212,0.18),transparent_70%),radial-gradient(ellipse_55%_45%_at_82%_18%,rgba(99,102,241,0.18),transparent_70%),radial-gradient(ellipse_60%_40%_at_50%_88%,rgba(245,158,11,0.1),transparent_70%)]"
             />
 
             <AnimatePresence mode="wait">
@@ -98,14 +102,14 @@ export function DigitalCvApp() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.18 }}
                 >
                   {/* HERO SECTION (MENU AWAL) */}
                   <section className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 lg:pt-12">
                     <div className="grid items-center gap-8 lg:grid-cols-12">
                       {/* Hero Copy */}
                       <div className="relative z-10 lg:col-span-6">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 backdrop-blur-md">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-200">
                           <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                           <span>3D PBR Glassmorphism • Digital CV</span>
                         </div>
@@ -126,7 +130,7 @@ export function DigitalCvApp() {
                           {profile.subRoles.map((sub) => (
                             <span
                               key={sub}
-                              className="rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-slate-100 backdrop-blur-md"
+                              className="rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-slate-100"
                             >
                               {sub}
                             </span>
@@ -146,7 +150,7 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => handleSelectMenu("sertifikat")}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-cyan-300/40 bg-cyan-400/15 px-4 py-3 text-sm font-semibold text-cyan-200 backdrop-blur-md transition hover:bg-cyan-400/25"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-cyan-300/40 bg-cyan-400/15 px-4 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/25"
                           >
                             {cvData.certificates.length} Sertifikat
                           </button>
@@ -154,7 +158,7 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => handleSelectMenu("kontak")}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/[0.07] px-4 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-amber-300/60 hover:text-amber-200"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/[0.07] px-4 py-3 text-sm font-semibold text-white transition hover:border-amber-300/60 hover:text-amber-200"
                           >
                             <MessageCircle className="h-4 w-4" />
                             Kontak
@@ -163,7 +167,7 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => setWireframeMode((prev) => !prev)}
-                            className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-xs font-semibold backdrop-blur-md transition ${
+                            className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-xs font-semibold transition ${
                               wireframeMode
                                 ? "border-cyan-300 bg-cyan-400/20 text-cyan-200"
                                 : "border-white/15 bg-white/[0.06] text-slate-300 hover:text-white"
@@ -269,7 +273,7 @@ export function DigitalCvApp() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.18 }}
                 >
                   <AboutSection />
                   <SkillsSection />
@@ -282,7 +286,7 @@ export function DigitalCvApp() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.18 }}
                 >
                   <TimelineSection />
                 </motion.div>
@@ -294,7 +298,7 @@ export function DigitalCvApp() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.18 }}
                 >
                   <PortfolioSection />
                 </motion.div>
@@ -306,7 +310,7 @@ export function DigitalCvApp() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.18 }}
                 >
                   <CertificatesSection />
                 </motion.div>
@@ -318,7 +322,7 @@ export function DigitalCvApp() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.18 }}
                 >
                   <ContactSection />
                 </motion.div>
