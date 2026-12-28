@@ -173,9 +173,9 @@ export const cvData: CvData = {
 
   highlights: [
     {
-      label: "Pengalaman Industri",
-      value: "2023 – 2024",
-      detail: "Content Media & Desain — CV. Darusyifa Internasional",
+      label: "Fokus Keahlian",
+      value: "Media & Tech",
+      detail: "Desain Grafis, Konten Media & Web/IoT",
     },
     {
       label: "Kreator Digital",
@@ -183,9 +183,9 @@ export const cvData: CvData = {
       detail: "46 Video & 92K+ Views di YouTube Shadiqzx",
     },
     {
-      label: "Latar Teknologi",
-      value: "S1 TI + TKJ",
-      detail: "Web Laravel, IoT ESP32, Next.js & Jaringan",
+      label: "Pendidikan & Karya",
+      value: "S1 TI • E-KASRT",
+      detail: "9 Sertifikat & Proyek Smart RT IoT",
     },
   ],
 
@@ -424,12 +424,12 @@ export const cvData: CvData = {
     },
     {
       id: "proj-slot-design",
-      title: "Slot Karya Desain Grafis & Editing Foto (CV. Darusyifa Int.)",
+      title: "Slot Karya Desain Grafis & Editing Foto",
       category: "Desain Grafis",
-      year: "2023 – 2024",
+      year: "2023 – 2026",
       clientOrContext: "Template Portofolio • Siap Upload Karya Cetak/Digital",
       summary:
-        "Ruang khusus untuk menampilkan hasil desain grafis, materi cetak, kemasan, atau karya photo retouching saat bekerja di CV. Darusyifa Internasional.",
+        "Ruang khusus untuk menampilkan hasil desain grafis, materi cetak, kemasan, atau karya photo retouching terbaik.",
       tools: ["Desain Grafis", "Media Cetak", "Editing Foto"],
       accentColor: "#A78BFA",
       isTemplate: true,

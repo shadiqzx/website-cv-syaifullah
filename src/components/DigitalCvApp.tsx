@@ -62,7 +62,7 @@ export function DigitalCvApp() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b1620] text-[#faf6ee]">
+    <div className="flex min-h-screen flex-col bg-[#050914] text-[#f8fafc]">
       <Navbar
         activeMenu={activeMenu}
         onSelectMenu={handleSelectMenu}
@@ -77,10 +77,18 @@ export function DigitalCvApp() {
       ) : (
         <>
           <main className="no-print studio-grid relative flex-1 overflow-x-hidden pb-24 lg:pb-8">
-            {/* Ambient radial glow */}
+            {/* Vibrant Aurora 3D Glassmorphism Lighting Orbs */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(242,183,5,0.12),rgba(45,212,191,0.06)_45%,transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -top-40 left-1/4 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[130px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-10 h-[480px] w-[480px] rounded-full bg-indigo-500/20 blur-[130px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-10 left-1/2 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-amber-400/10 blur-[130px]"
             />
 
             <AnimatePresence mode="wait">
@@ -97,20 +105,20 @@ export function DigitalCvApp() {
                     <div className="grid items-center gap-8 lg:grid-cols-12">
                       {/* Hero Copy */}
                       <div className="relative z-10 lg:col-span-6">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-[#f2b705]/30 bg-[#f2b705]/10 px-3.5 py-1.5 text-xs font-semibold text-[#f2b705]">
-                          <Sparkles className="h-3.5 w-3.5" />
-                          <span>Digital Curriculum Vitae • 3D Interactive</span>
+                        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 backdrop-blur-md">
+                          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                          <span>3D PBR Glassmorphism • Digital CV</span>
                         </div>
 
-                        <h1 className="mt-4 font-[family-name:var(--font-space)] text-4xl font-bold leading-[1.1] tracking-tight text-[#faf6ee] sm:text-5xl lg:text-[3.4rem]">
+                        <h1 className="mt-4 bg-gradient-to-br from-white via-slate-100 to-cyan-200 bg-clip-text font-[family-name:var(--font-space)] text-4xl font-bold leading-[1.1] tracking-tight text-transparent sm:text-5xl lg:text-[3.4rem]">
                           {profile.fullName}
                         </h1>
 
-                        <p className="mt-3 font-[family-name:var(--font-space)] text-base font-semibold text-[#2dd4bf] sm:text-lg">
+                        <p className="mt-3 font-[family-name:var(--font-space)] text-base font-semibold text-cyan-300 sm:text-lg">
                           {profile.role}
                         </p>
 
-                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#c6d6e4] sm:text-base">
+                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
                           {profile.tagline}
                         </p>
 
@@ -118,7 +126,7 @@ export function DigitalCvApp() {
                           {profile.subRoles.map((sub) => (
                             <span
                               key={sub}
-                              className="rounded-xl border border-white/10 bg-[#122332]/85 px-3 py-1 text-xs font-medium text-[#d4e1ec]"
+                              className="rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-slate-100 backdrop-blur-md"
                             >
                               {sub}
                             </span>
@@ -129,7 +137,7 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => handleSelectMenu("karya")}
-                            className="inline-flex items-center gap-2 rounded-2xl bg-[#f2b705] px-5 py-3 text-sm font-bold text-[#0b1620] shadow-lg shadow-[#f2b705]/20 transition hover:-translate-y-0.5 hover:bg-[#ffc61a]"
+                            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-300 to-amber-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-[0_10px_30px_rgba(251,191,36,0.3)] transition hover:-translate-y-0.5 hover:brightness-110"
                           >
                             Lihat Karya
                             <ArrowRight className="h-4 w-4" />
@@ -138,7 +146,7 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => handleSelectMenu("sertifikat")}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-[#2dd4bf]/40 bg-[#2dd4bf]/10 px-4 py-3 text-sm font-semibold text-[#2dd4bf] transition hover:bg-[#2dd4bf]/20"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-cyan-300/40 bg-cyan-400/15 px-4 py-3 text-sm font-semibold text-cyan-200 backdrop-blur-md transition hover:bg-cyan-400/25"
                           >
                             {cvData.certificates.length} Sertifikat
                           </button>
@@ -146,7 +154,7 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => handleSelectMenu("kontak")}
-                            className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-[#faf6ee] transition hover:border-[#f2b705]/50 hover:text-[#f2b705]"
+                            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/[0.07] px-4 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-amber-300/60 hover:text-amber-200"
                           >
                             <MessageCircle className="h-4 w-4" />
                             Kontak
@@ -155,10 +163,10 @@ export function DigitalCvApp() {
                           <button
                             type="button"
                             onClick={() => setWireframeMode((prev) => !prev)}
-                            className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-xs font-semibold transition ${
+                            className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-3 text-xs font-semibold backdrop-blur-md transition ${
                               wireframeMode
-                                ? "border-[#2dd4bf] bg-[#2dd4bf]/15 text-[#2dd4bf]"
-                                : "border-white/10 bg-[#122332]/80 text-[#9fb4c7] hover:text-[#faf6ee]"
+                                ? "border-cyan-300 bg-cyan-400/20 text-cyan-200"
+                                : "border-white/15 bg-white/[0.06] text-slate-300 hover:text-white"
                             }`}
                           >
                             {wireframeMode ? (
@@ -176,10 +184,10 @@ export function DigitalCvApp() {
                         </div>
                       </div>
 
-                      {/* Hero 3D WebGL Stage + Floating 3D ID Pass Card */}
+                      {/* Hero 3D PBR WebGL Stage + Floating 3D Glassmorphism ID Pass Card */}
                       <div className="relative lg:col-span-6">
-                        <div className="relative flex min-h-[455px] items-center justify-center rounded-[2rem] border border-white/10 bg-[#0e1b26]/70 p-4 shadow-2xl backdrop-blur-sm">
-                          <div className="absolute inset-0 overflow-hidden rounded-[2rem]">
+                        <div className="glass-surface relative flex min-h-[465px] items-center justify-center rounded-[2.25rem] p-4">
+                          <div className="absolute inset-0 overflow-hidden rounded-[2.25rem]">
                             <ThreeCanvas wireframeMode={wireframeMode} />
                           </div>
 
@@ -187,37 +195,37 @@ export function DigitalCvApp() {
                             <HeroIdCard />
                           </div>
 
-                          <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-medium uppercase tracking-widest text-[#9fb4c7]/80">
-                            <span>WebGL Three.js • Gerakkan Kursor</span>
+                          <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-medium uppercase tracking-widest text-slate-300/85">
+                            <span>HD PBR Glass 3D • Gerakkan Kursor</span>
                             <span>Klik Putar 3D pada Kartu</span>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Compact Highlights & Menu Launchpad */}
+                    {/* Compact Glass Highlights */}
                     <div className="mt-8 grid gap-3 sm:grid-cols-3">
                       {highlights.map((item) => (
                         <div
                           key={item.label}
-                          className="rounded-2xl border border-white/10 bg-[#122332]/75 px-4 py-3.5 backdrop-blur-md"
+                          className="glass-surface rounded-2xl px-4 py-3.5"
                         >
-                          <div className="text-[11px] font-medium uppercase tracking-wider text-[#9fb4c7]">
+                          <div className="text-[11px] font-medium uppercase tracking-wider text-slate-300">
                             {item.label}
                           </div>
-                          <div className="mt-0.5 font-[family-name:var(--font-space)] text-lg font-bold text-[#f2b705]">
+                          <div className="mt-0.5 font-[family-name:var(--font-space)] text-lg font-bold text-amber-300">
                             {item.value}
                           </div>
-                          <div className="text-xs text-[#d4e1ec]">
+                          <div className="text-xs text-slate-200">
                             {item.detail}
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    {/* Quick Directory Cards to Jump Directly to Any Menu */}
+                    {/* Quick Directory Glass Cards */}
                     <div className="mt-6">
-                      <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#9fb4c7]">
+                      <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-300">
                         Pilih Menu untuk Melihat Detail
                       </div>
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -229,19 +237,19 @@ export function DigitalCvApp() {
                                 key={item.id}
                                 type="button"
                                 onClick={() => handleSelectMenu(item.id)}
-                                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#122332]/80 p-3.5 text-left transition hover:border-[#f2b705]/50 hover:bg-[#162b3d]"
+                                className="glass-surface group flex flex-col justify-between rounded-2xl p-3.5 text-left transition hover:-translate-y-0.5 hover:border-cyan-300/50"
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f2b705]/15 text-[#f2b705]">
+                                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400/25 to-cyan-400/20 text-amber-300">
                                     <Icon className="h-4 w-4" />
                                   </span>
-                                  <ArrowRight className="h-3.5 w-3.5 text-[#9fb4c7] transition group-hover:translate-x-0.5 group-hover:text-[#f2b705]" />
+                                  <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-cyan-300" />
                                 </div>
                                 <div className="mt-3">
-                                  <div className="font-[family-name:var(--font-space)] text-sm font-bold text-[#faf6ee]">
+                                  <div className="font-[family-name:var(--font-space)] text-sm font-bold text-white">
                                     {item.label}
                                   </div>
-                                  <div className="mt-0.5 text-[11px] text-[#9fb4c7]">
+                                  <div className="mt-0.5 text-[11px] text-slate-300">
                                     {item.description}
                                   </div>
                                 </div>

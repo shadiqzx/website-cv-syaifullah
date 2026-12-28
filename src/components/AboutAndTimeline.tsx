@@ -43,7 +43,7 @@ export function AboutSection() {
           variants={fadeUp}
           className="lg:col-span-7"
         >
-          <TiltCard className="h-full rounded-3xl border border-white/10 bg-[#122332]/80 p-7 backdrop-blur-md">
+          <TiltCard className="glass-surface h-full rounded-3xl p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#2dd4bf]">
                 <Layers className="h-4 w-4" />
@@ -87,7 +87,7 @@ export function AboutSection() {
                     ? "rgba(45, 212, 191, 0.18)"
                     : "rgba(242, 183, 5, 0.18)"
                 }
-                className="rounded-3xl border border-white/10 bg-[#122332]/75 p-5 backdrop-blur-md"
+                className="glass-surface rounded-3xl p-5"
               >
                 <div className="text-xs font-medium uppercase tracking-wider text-[#9fb4c7]">
                   {item.label}
@@ -110,7 +110,7 @@ export function AboutSection() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.15 }}
           variants={fadeUp}
-          className="mt-6 rounded-3xl border border-white/10 bg-[#122332]/65 p-6 backdrop-blur-md"
+          className="glass-surface mt-6 rounded-3xl p-6"
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#f2b705]">
@@ -216,7 +216,7 @@ export function TimelineSection() {
                 className="relative"
               >
                 <span className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#0b1620] bg-[#f2b705] shadow-[0_0_12px_#f2b705]" />
-                <TiltCard className="rounded-3xl border border-white/10 bg-[#122332]/85 p-6 backdrop-blur-md">
+                <TiltCard className="glass-surface rounded-3xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-[#f2b705]/15 px-3 py-1 font-[family-name:var(--font-jetbrains)] text-xs font-semibold text-[#f2b705]">
                       {exp.period}
@@ -286,7 +286,7 @@ export function TimelineSection() {
                 <span className="absolute -left-[31px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#0b1620] bg-[#2dd4bf] shadow-[0_0_12px_#2dd4bf]" />
                 <TiltCard
                   glowColor="rgba(45, 212, 191, 0.16)"
-                  className="rounded-3xl border border-white/10 bg-[#122332]/85 p-6 backdrop-blur-md"
+                  className="glass-surface rounded-3xl p-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-[#2dd4bf]/15 px-3 py-1 font-[family-name:var(--font-jetbrains)] text-xs font-semibold text-[#2dd4bf]">

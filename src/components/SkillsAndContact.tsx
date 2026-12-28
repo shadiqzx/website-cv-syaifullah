@@ -58,7 +58,7 @@ export function SkillsSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: cIdx * 0.08 }}
             >
-              <TiltCard className="h-full rounded-3xl border border-white/10 bg-[#122332]/85 p-6 backdrop-blur-md">
+              <TiltCard className="glass-surface h-full rounded-3xl p-6">
                 <h3 className="font-[family-name:var(--font-space)] text-lg font-bold text-[#faf6ee]">
                   {cat}
                 </h3>
@@ -93,7 +93,7 @@ export function SkillsSection() {
       </div>
 
       {/* Modular Software/Tools Strip */}
-      <div className="mt-6 rounded-3xl border border-dashed border-white/15 bg-[#122332]/50 p-6">
+      <div className="glass-surface mt-6 rounded-3xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <Wrench className="h-4 w-4 text-[#2dd4bf]" />
@@ -156,7 +156,7 @@ export function ContactSection() {
       id="kontak"
       className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12"
     >
-      <div className="rounded-[2rem] border border-white/15 bg-gradient-to-br from-[#142738] via-[#10202e] to-[#0b1620] p-7 shadow-2xl sm:p-10">
+      <div className="glass-surface rounded-[2rem] p-7 sm:p-10">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2dd4bf]/30 bg-[#2dd4bf]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2dd4bf]">

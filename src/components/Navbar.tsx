@@ -91,7 +91,7 @@ export function Navbar({
   };
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-white/10 bg-[#0b1620]/85 backdrop-blur-xl">
+    <header className="no-print sticky top-0 z-50 border-b border-white/15 bg-slate-950/65 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <button
           type="button"
@@ -101,13 +101,13 @@ export function Navbar({
           }}
           className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-left font-[family-name:var(--font-space)] text-lg font-bold tracking-tight"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f2b705] to-[#d99b00] text-sm font-extrabold text-[#0b1620] shadow-md transition group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-cyan-400 text-sm font-extrabold text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition group-hover:scale-105">
             {cvData.profile.brandMark}
           </span>
-          <span className="text-sm text-[#faf6ee] sm:text-base lg:hidden xl:inline">
+          <span className="text-sm text-white sm:text-base lg:hidden xl:inline">
             {cvData.profile.fullName}
           </span>
-          <span className="hidden text-base text-[#faf6ee] lg:inline xl:hidden">
+          <span className="hidden text-base text-white lg:inline xl:hidden">
             {cvData.profile.shortName}
           </span>
         </button>
@@ -115,7 +115,7 @@ export function Navbar({
         {!quickCvMode && (
           <nav
             aria-label="Menu utama"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/10 bg-[#122332]/70 p-1 lg:flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/15 bg-white/[0.06] p-1 shadow-inner backdrop-blur-xl lg:flex"
           >
             {MENU_ITEMS.map((item) => {
               const isActive = activeMenu === item.id;
@@ -127,8 +127,8 @@ export function Navbar({
                   aria-current={isActive ? "page" : undefined}
                   className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                     isActive
-                      ? "bg-[#f2b705] text-[#0b1620] shadow-sm"
-                      : "text-[#9fb4c7] hover:bg-white/5 hover:text-[#faf6ee]"
+                      ? "bg-gradient-to-r from-amber-300 to-amber-400 text-slate-950 shadow-[0_4px_16px_rgba(251,191,36,0.35)]"
+                      : "text-slate-300 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -142,10 +142,10 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleQuickCv}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold backdrop-blur-md transition ${
               quickCvMode
-                ? "border-[#2dd4bf]/60 bg-[#2dd4bf]/15 text-[#2dd4bf]"
-                : "border-white/15 bg-white/5 text-[#faf6ee] hover:border-[#f2b705]/50 hover:text-[#f2b705]"
+                ? "border-cyan-300/60 bg-cyan-400/20 text-cyan-200"
+                : "border-white/20 bg-white/[0.08] text-white hover:border-cyan-300/50 hover:text-cyan-200"
             }`}
           >
             {quickCvMode ? (
@@ -165,7 +165,7 @@ export function Navbar({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#f2b705] px-3 py-2 text-xs font-bold text-[#0b1620] shadow-lg shadow-[#f2b705]/15 transition hover:bg-[#ffc61a]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 px-3 py-2 text-xs font-bold text-slate-950 shadow-[0_8px_20px_rgba(251,191,36,0.28)] transition hover:brightness-110"
           >
             <Printer className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden xl:inline">Cetak / Simpan PDF</span>
@@ -189,7 +189,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Navigasi menu mobile"
-      className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-[#0b1620]/95 px-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl lg:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-white/20 bg-slate-950/80 px-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-12px_40px_rgba(0,0,0,0.6)] backdrop-blur-2xl lg:hidden"
     >
       <div className="mx-auto grid max-w-lg grid-cols-6 gap-1">
         {MENU_ITEMS.map((item) => {
@@ -203,8 +203,8 @@ export function MobileBottomNav({
               aria-current={isActive ? "page" : undefined}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition ${
                 isActive
-                  ? "bg-[#f2b705]/15 text-[#f2b705]"
-                  : "text-[#9fb4c7] hover:text-[#faf6ee]"
+                  ? "border border-amber-300/35 bg-gradient-to-b from-amber-400/20 to-cyan-400/10 text-amber-300 shadow-inner"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />

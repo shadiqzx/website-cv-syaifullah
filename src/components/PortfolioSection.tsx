@@ -53,7 +53,7 @@ export function PortfolioSection() {
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 activeCategory === cat
                   ? "bg-[#f2b705] text-[#0b1620] shadow-md shadow-[#f2b705]/20"
-                  : "border border-white/10 bg-[#122332]/80 text-[#9fb4c7] hover:border-white/25 hover:text-[#faf6ee]"
+                  : "border border-white/15 bg-white/[0.06] text-slate-300 backdrop-blur-md hover:border-white/30 hover:text-white"
               }`}
             >
               {cat}
@@ -75,7 +75,7 @@ export function PortfolioSection() {
           >
             <TiltCard
               glowColor={`${project.accentColor}28`}
-              className="group h-full rounded-3xl border border-white/10 bg-[#122332]/85 p-6 backdrop-blur-md"
+              className="glass-surface group h-full rounded-3xl p-6"
             >
               {/* Visual Preview Area */}
               <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0e1d2b] to-[#173046]">

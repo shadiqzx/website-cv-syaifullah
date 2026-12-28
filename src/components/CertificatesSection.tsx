@@ -63,7 +63,7 @@ export function CertificatesSection() {
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 filter === cat
                   ? "bg-[#2dd4bf] text-[#0b1620] shadow-md shadow-[#2dd4bf]/20"
-                  : "border border-white/10 bg-[#122332]/80 text-[#9fb4c7] hover:border-white/25 hover:text-[#faf6ee]"
+                  : "border border-white/15 bg-white/[0.06] text-slate-300 backdrop-blur-md hover:border-white/30 hover:text-white"
               }`}
             >
               {cat} ({countForCategory(cat)})
@@ -84,7 +84,7 @@ export function CertificatesSection() {
           >
             <TiltCard
               glowColor="rgba(45, 212, 191, 0.18)"
-              className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#122332]/85 p-4 backdrop-blur-md"
+              className="glass-surface group flex h-full flex-col justify-between rounded-3xl p-4"
             >
               <div>
                 {/* Certificate Image Thumbnail */}

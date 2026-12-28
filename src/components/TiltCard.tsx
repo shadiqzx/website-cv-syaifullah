@@ -10,17 +10,17 @@ interface TiltCardProps {
 }
 
 /**
- * Reusable interactive 3D tilt card with mouse-tracking radial spotlight.
+ * Reusable interactive 3D Glassmorphism tilt card with specular light tracking.
  */
 export function TiltCard({
   children,
   className = "",
-  glowColor = "rgba(242, 183, 5, 0.16)",
+  glowColor = "rgba(34, 211, 238, 0.22)",
   maxTilt = 8,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState(
-    "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
+    "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
   );
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
 
@@ -35,7 +35,7 @@ export function TiltCard({
     const rotateX = (0.5 - py) * (maxTilt * 2);
 
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
+      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
       )}deg) scale3d(1.015, 1.015, 1.015)`
     );
@@ -44,7 +44,7 @@ export function TiltCard({
 
   const handleMouseLeave = () => {
     setTransform(
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
+      "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
     );
     setSpotlight((prev) => ({ ...prev, opacity: 0 }));
   };
@@ -62,7 +62,7 @@ export function TiltCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spotlight.opacity,
-          background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, ${glowColor}, transparent 60%)`,
+          background: `radial-gradient(460px circle at ${spotlight.x}% ${spotlight.y}%, ${glowColor}, transparent 60%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

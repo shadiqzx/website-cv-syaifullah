@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 interface ThreeCanvasProps {
   wireframeMode?: boolean;
@@ -9,8 +10,10 @@ interface ThreeCanvasProps {
 }
 
 /**
- * Interactive Three.js WebGL 3D background/hero sculpture representing
- * the intersection of Graphic Design, Media, and Informatics Engineering.
+ * High-Definition Physically Based Rendering (PBR) 3D Hero Scene:
+ * - RoomEnvironment + PMREMGenerator studio HDR reflections
+ * - ACESFilmicToneMapping + high pixel-ratio anti-aliased rendering
+ * - Transmissive iridescent glass TorusKnot + luminous energy core + brushed gold & chrome PBR rings
  */
 export function ThreeCanvas({
   wireframeMode = false,
@@ -42,82 +45,110 @@ export function ThreeCanvas({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // HD Rendering & Filmic Tone Mapping
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.28;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+
+    // Generate true HDR studio IBL reflections for PBR glass & metals
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    pmremGenerator.compileEquirectangularShader();
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+    scene.environment = envTarget.texture;
+    roomEnv.dispose();
+
     const camera = new THREE.PerspectiveCamera(
-      45,
+      42,
       container.clientWidth / Math.max(container.clientHeight, 1),
       0.1,
       100
     );
-    camera.position.set(0, 0, 8.2);
+    camera.position.set(0, 0, 8.4);
 
-    // Studio three-point lighting
-    const ambientLight = new THREE.AmbientLight(0xfaf6ee, 0.7);
+    // Multi-point studio lights
+    const ambientLight = new THREE.AmbientLight(0xf8fafc, 0.55);
     scene.add(ambientLight);
 
-    const goldLight = new THREE.PointLight(0xf2b705, 22, 25);
-    goldLight.position.set(4, 3.5, 4.5);
-    scene.add(goldLight);
+    const keyGoldLight = new THREE.PointLight(0xfbbf24, 28, 26);
+    keyGoldLight.position.set(4.5, 3.8, 4.5);
+    scene.add(keyGoldLight);
 
-    const tealLight = new THREE.PointLight(0x2dd4bf, 18, 25);
-    tealLight.position.set(-4.5, -2.5, 3.5);
-    scene.add(tealLight);
+    const rimCyanLight = new THREE.PointLight(0x22d3ee, 26, 26);
+    rimCyanLight.position.set(-4.5, -2.2, 4.0);
+    scene.add(rimCyanLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1.1);
-    rimLight.position.set(0, 5, -4);
-    scene.add(rimLight);
+    const fillVioletLight = new THREE.PointLight(0x818cf8, 22, 24);
+    fillVioletLight.position.set(0, 4.5, -3.5);
+    scene.add(fillVioletLight);
 
-    // Master creative studio sculpture group
     const studioGroup = new THREE.Group();
     scene.add(studioGroup);
 
-    // 1. Core faceted icosahedron (Design + Tech Core)
-    const coreGeo = new THREE.IcosahedronGeometry(1.35, 1);
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x162b3d,
-      metalness: 0.65,
-      roughness: 0.25,
-      flatShading: true,
+    // 1. Central HD PBR Crystal Iridescent Glass Sculpture
+    const knotGeo = new THREE.TorusKnotGeometry(1.16, 0.34, 220, 42, 2, 3);
+    const knotMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe0f2fe,
+      metalness: 0.04,
+      roughness: 0.07,
+      transmission: 0.9,
+      thickness: 1.5,
+      ior: 1.52,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      iridescence: 0.9,
+      iridescenceIOR: 1.32,
+      envMapIntensity: 1.9,
+      wireframe: wireframeRef.current,
+    });
+    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
+    studioGroup.add(knotMesh);
+
+    // 2. Luminous Inner Crystal Core visible through refracting glass
+    const coreGeo = new THREE.IcosahedronGeometry(0.48, 2);
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf59e0b,
+      emissive: 0xf59e0b,
+      emissiveIntensity: 0.9,
+      metalness: 0.85,
+      roughness: 0.12,
+      clearcoat: 1.0,
+      envMapIntensity: 1.6,
       wireframe: wireframeRef.current,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     studioGroup.add(coreMesh);
 
-    // 2. Outer golden wireframe lattice around core
-    const latticeGeo = new THREE.IcosahedronGeometry(1.58, 1);
-    const latticeMat = new THREE.MeshBasicMaterial({
-      color: 0xf2b705,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.42,
-    });
-    const latticeMesh = new THREE.Mesh(latticeGeo, latticeMat);
-    studioGroup.add(latticeMesh);
-
-    // 3. Orbiting primary torus ring (Media Lens / Creative Ring)
-    const ring1Geo = new THREE.TorusGeometry(2.35, 0.045, 16, 96);
-    const ring1Mat = new THREE.MeshStandardMaterial({
-      color: 0xf2b705,
-      metalness: 0.8,
-      roughness: 0.2,
+    // 3. Brushed Gold PBR Orbital Ring
+    const ring1Geo = new THREE.TorusGeometry(2.38, 0.042, 32, 160);
+    const ring1Mat = new THREE.MeshPhysicalMaterial({
+      color: 0xfbbf24,
+      metalness: 1.0,
+      roughness: 0.14,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 2.0,
       wireframe: wireframeRef.current,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI * 0.35;
-    ring1.rotation.y = Math.PI * 0.15;
+    ring1.rotation.x = Math.PI * 0.34;
+    ring1.rotation.y = Math.PI * 0.14;
     studioGroup.add(ring1);
 
-    // 4. Secondary cyan-teal orbit ring
-    const ring2Geo = new THREE.TorusGeometry(2.9, 0.028, 16, 96);
-    const ring2Mat = new THREE.MeshStandardMaterial({
-      color: 0x2dd4bf,
-      metalness: 0.7,
-      roughness: 0.25,
+    // 4. Polished Cyan Chrome PBR Ring
+    const ring2Geo = new THREE.TorusGeometry(2.92, 0.026, 32, 160);
+    const ring2Mat = new THREE.MeshPhysicalMaterial({
+      color: 0x22d3ee,
+      metalness: 1.0,
+      roughness: 0.1,
+      clearcoat: 1.0,
+      envMapIntensity: 2.0,
       wireframe: wireframeRef.current,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
@@ -125,7 +156,7 @@ export function ThreeCanvas({
     ring2.rotation.z = Math.PI * 0.22;
     studioGroup.add(ring2);
 
-    // 5. Floating geometric satellites (Cubes, Octahedrons, Cones)
+    // 5. Smooth High-Poly PBR Glass & Metallic Satellites
     const satellites: {
       mesh: THREE.Mesh;
       radius: number;
@@ -136,47 +167,69 @@ export function ThreeCanvas({
 
     const satSpecs = [
       {
-        geo: new THREE.OctahedronGeometry(0.28, 0),
-        color: 0xf2b705,
+        geo: new THREE.SphereGeometry(0.24, 48, 48),
+        mat: new THREE.MeshPhysicalMaterial({
+          color: 0xfbbf24,
+          metalness: 1.0,
+          roughness: 0.1,
+          clearcoat: 1.0,
+          envMapIntensity: 2.0,
+        }),
         radius: 2.45,
-        speed: 0.55,
-        offset: 0,
-        yAmp: 0.5,
+        speed: 0.52,
+        offset: 0.3,
+        yAmp: 0.52,
       },
       {
-        geo: new THREE.BoxGeometry(0.36, 0.36, 0.36),
-        color: 0x2dd4bf,
-        radius: 3.0,
-        speed: -0.4,
-        offset: 2.1,
-        yAmp: 0.75,
+        geo: new THREE.SphereGeometry(0.3, 48, 48),
+        mat: new THREE.MeshPhysicalMaterial({
+          color: 0x67e8f9,
+          metalness: 0.05,
+          roughness: 0.05,
+          transmission: 0.92,
+          thickness: 0.9,
+          ior: 1.48,
+          iridescence: 1.0,
+          envMapIntensity: 1.8,
+        }),
+        radius: 3.02,
+        speed: -0.38,
+        offset: 2.2,
+        yAmp: 0.72,
       },
       {
-        geo: new THREE.TetrahedronGeometry(0.28, 0),
-        color: 0xfaf6ee,
+        geo: new THREE.OctahedronGeometry(0.26, 1),
+        mat: new THREE.MeshPhysicalMaterial({
+          color: 0xa5b4fc,
+          metalness: 0.92,
+          roughness: 0.14,
+          clearcoat: 1.0,
+          envMapIntensity: 1.9,
+        }),
         radius: 2.75,
-        speed: 0.35,
-        offset: 4.2,
-        yAmp: 0.6,
+        speed: 0.34,
+        offset: 4.3,
+        yAmp: 0.58,
       },
       {
-        geo: new THREE.TorusKnotGeometry(0.2, 0.06, 48, 8),
-        color: 0x38bdf8,
-        radius: 3.25,
-        speed: -0.28,
-        offset: 5.4,
-        yAmp: 0.45,
+        geo: new THREE.SphereGeometry(0.18, 40, 40),
+        mat: new THREE.MeshPhysicalMaterial({
+          color: 0xf8fafc,
+          metalness: 0.95,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          envMapIntensity: 2.0,
+        }),
+        radius: 3.28,
+        speed: -0.26,
+        offset: 5.5,
+        yAmp: 0.42,
       },
     ];
 
     satSpecs.forEach((spec) => {
-      const mat = new THREE.MeshStandardMaterial({
-        color: spec.color,
-        metalness: 0.55,
-        roughness: 0.3,
-        wireframe: wireframeRef.current,
-      });
-      const mesh = new THREE.Mesh(spec.geo, mat);
+      spec.mat.wireframe = wireframeRef.current;
+      const mesh = new THREE.Mesh(spec.geo, spec.mat);
       studioGroup.add(mesh);
       satellites.push({
         mesh,
@@ -187,8 +240,8 @@ export function ThreeCanvas({
       });
     });
 
-    // 6. Ambient 3D particle dust
-    const particleCount = 160;
+    // 6. Luminous HD Particle Dust
+    const particleCount = 180;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 16;
@@ -201,15 +254,14 @@ export function ThreeCanvas({
       new THREE.BufferAttribute(positions, 3)
     );
     const particleMat = new THREE.PointsMaterial({
-      color: 0xfaf6ee,
-      size: 0.045,
+      color: 0xbae6fd,
+      size: 0.042,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.55,
     });
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // Mouse parallax tracking
     const targetPointer = { x: 0, y: 0 };
     const currentPointer = { x: 0, y: 0 };
 
@@ -239,31 +291,32 @@ export function ThreeCanvas({
     const animate = () => {
       const elapsed = clock.getElapsedTime();
 
-      // Sync wireframe toggle dynamically
       const wf = wireframeRef.current;
-      if (coreMat.wireframe !== wf) {
+      if (knotMat.wireframe !== wf) {
+        knotMat.wireframe = wf;
         coreMat.wireframe = wf;
         ring1Mat.wireframe = wf;
         ring2Mat.wireframe = wf;
         satellites.forEach((s) => {
-          (s.mesh.material as THREE.MeshStandardMaterial).wireframe = wf;
+          (s.mesh.material as THREE.MeshPhysicalMaterial).wireframe = wf;
         });
       }
 
       if (!prefersReducedMotion) {
-        currentPointer.x += (targetPointer.x - currentPointer.x) * 0.05;
-        currentPointer.y += (targetPointer.y - currentPointer.y) * 0.05;
+        currentPointer.x += (targetPointer.x - currentPointer.x) * 0.055;
+        currentPointer.y += (targetPointer.y - currentPointer.y) * 0.055;
 
-        studioGroup.rotation.y = elapsed * 0.22 + currentPointer.x * 0.55;
+        studioGroup.rotation.y = elapsed * 0.24 + currentPointer.x * 0.55;
         studioGroup.rotation.x =
           Math.sin(elapsed * 0.35) * 0.14 - currentPointer.y * 0.35;
 
-        coreMesh.rotation.y = -elapsed * 0.3;
-        latticeMesh.rotation.x = elapsed * 0.18;
-        latticeMesh.rotation.z = elapsed * 0.12;
+        knotMesh.rotation.y = elapsed * 0.18;
+        knotMesh.rotation.z = elapsed * 0.1;
+        coreMesh.rotation.y = -elapsed * 0.35;
+        coreMesh.rotation.x = elapsed * 0.25;
 
-        ring1.rotation.z = elapsed * 0.25;
-        ring2.rotation.y = -elapsed * 0.2;
+        ring1.rotation.z = elapsed * 0.26;
+        ring2.rotation.y = -elapsed * 0.22;
 
         satellites.forEach((sat) => {
           const angle = elapsed * sat.speed + sat.offset;
@@ -288,10 +341,10 @@ export function ThreeCanvas({
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
 
+      knotGeo.dispose();
+      knotMat.dispose();
       coreGeo.dispose();
       coreMat.dispose();
-      latticeGeo.dispose();
-      latticeMat.dispose();
       ring1Geo.dispose();
       ring1Mat.dispose();
       ring2Geo.dispose();
@@ -302,6 +355,8 @@ export function ThreeCanvas({
       });
       particleGeo.dispose();
       particleMat.dispose();
+      envTarget.dispose();
+      pmremGenerator.dispose();
       renderer.dispose();
 
       if (renderer.domElement.parentNode === container) {
@@ -312,11 +367,11 @@ export function ThreeCanvas({
 
   return (
     <div
-      className={`relative h-full w-full bg-[radial-gradient(circle_at_50%_45%,rgba(242,183,5,0.12),rgba(45,212,191,0.06)_45%,transparent_72%)] ${className}`}
+      className={`relative h-full w-full bg-[radial-gradient(circle_at_50%_45%,rgba(34,211,238,0.18),rgba(99,102,241,0.12)_42%,rgba(245,158,11,0.08)_70%,transparent)] ${className}`}
     >
       <div
         ref={containerRef}
-        aria-label="Kanvas 3D Interaktif Studio Kreatif"
+        aria-label="Kanvas 3D PBR Interaktif Studio Kreatif"
         className="h-full w-full"
       />
     </div>
