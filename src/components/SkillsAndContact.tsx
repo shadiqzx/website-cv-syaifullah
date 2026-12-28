@@ -387,7 +387,7 @@ export function ContactSection({
                     onChange={(e) => setMessageText(e.target.value)}
                     placeholder={
                       activeTopic !== GENERAL_TOPIC
-                        ? `Halo Syaifullah, saya mau tanya jasa ${activeTopic} untuk tanggal/konsep...`
+                        ? `Halo Syaifullah, saya mau tanya ${activeTopic} untuk kebutuhan/jadwal...`
                         : "Halo Syaifullah, saya tertarik mengajak diskusi proyek atau lowongan kerja..."
                     }
                     className="w-full rounded-xl border border-white/15 bg-[#122332] px-4 py-2.5 text-sm text-[#faf6ee] placeholder:text-[#6e8599] focus:border-[#f2b705] focus:outline-none"
