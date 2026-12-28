@@ -18,6 +18,7 @@ import { PortfolioSection } from "./PortfolioSection";
 import { CertificatesSection } from "./CertificatesSection";
 import { SkillsSection, ContactSection } from "./SkillsAndContact";
 import { QuickCvView } from "./QuickCvView";
+import { useMobileGyro } from "@/hooks/useMobileGyro";
 
 const VALID_MENUS: Set<string> = new Set(MENU_ITEMS.map((m) => m.id));
 
@@ -33,6 +34,7 @@ export function DigitalCvApp() {
   const [activeMenu, setActiveMenu] = useState<MenuId>("beranda");
   const [quickCvMode, setQuickCvMode] = useState(false);
   const [wireframeMode, setWireframeMode] = useState(false);
+  const gyro = useMobileGyro(activeMenu === "beranda" && !quickCvMode);
 
   const { profile, highlights } = cvData;
 
@@ -192,16 +194,31 @@ export function DigitalCvApp() {
                       <div className="relative lg:col-span-6">
                         <div className="glass-surface relative flex min-h-[465px] items-center justify-center rounded-[2.25rem] p-4">
                           <div className="absolute inset-0 overflow-hidden rounded-[2.25rem]">
-                            <ThreeCanvas wireframeMode={wireframeMode} />
+                            <ThreeCanvas
+                              wireframeMode={wireframeMode}
+                              gyroVectorRef={gyro.vectorRef}
+                            />
                           </div>
 
-                          <div className="relative z-10 w-full py-2">
-                            <HeroIdCard />
+                          <div className="relative z-10 w-full pb-10 pt-1">
+                            <HeroIdCard gyro={gyro} />
                           </div>
 
-                          <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-medium uppercase tracking-widest text-slate-300/85">
-                            <span>HD PBR Glass 3D • Gerakkan Kursor</span>
-                            <span>Klik Putar 3D pada Kartu</span>
+                          <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[9.5px] font-medium uppercase tracking-wider text-slate-300/85 sm:text-[10px] sm:tracking-widest">
+                            <span className="hidden lg:inline">
+                              HD PBR Glass 3D • Gerakkan Kursor
+                            </span>
+                            <span className="lg:hidden">
+                              {gyro.status === "active"
+                                ? "Gyro 3D Aktif • Miringkan HP"
+                                : "HD PBR Glass 3D • Kartu 3D"}
+                            </span>
+                            <span className="shrink-0">
+                              <span className="hidden sm:inline">
+                                Klik Putar 3D pada Kartu
+                              </span>
+                              <span className="sm:hidden">Ketuk Putar 3D</span>
+                            </span>
                           </div>
                         </div>
                       </div>

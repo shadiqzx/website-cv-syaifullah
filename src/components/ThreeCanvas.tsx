@@ -3,10 +3,12 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { GyroVector } from "@/hooks/useMobileGyro";
 
 interface ThreeCanvasProps {
   wireframeMode?: boolean;
   className?: string;
+  gyroVectorRef?: React.RefObject<GyroVector>;
 }
 
 /**
@@ -18,13 +20,19 @@ interface ThreeCanvasProps {
 export function ThreeCanvas({
   wireframeMode = false,
   className = "",
+  gyroVectorRef,
 }: ThreeCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const wireframeRef = useRef(wireframeMode);
+  const gyroRef = useRef(gyroVectorRef);
 
   useEffect(() => {
     wireframeRef.current = wireframeMode;
   }, [wireframeMode]);
+
+  useEffect(() => {
+    gyroRef.current = gyroVectorRef;
+  }, [gyroVectorRef]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -315,6 +323,15 @@ export function ThreeCanvas({
       }
 
       if (!prefersReducedMotion) {
+        const activeGyro = gyroRef.current?.current;
+        if (activeGyro?.active) {
+          targetPointer.x = activeGyro.x * 0.9;
+          targetPointer.y = -activeGyro.y * 0.9;
+        } else if (isSmallScreen) {
+          targetPointer.x = 0;
+          targetPointer.y = 0;
+        }
+
         currentPointer.x += (targetPointer.x - currentPointer.x) * 0.055;
         currentPointer.y += (targetPointer.y - currentPointer.y) * 0.055;
 

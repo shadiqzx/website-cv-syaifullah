@@ -2,18 +2,38 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { RotateCw, MapPin, Sparkles, Mail, Phone, CheckCircle2 } from "lucide-react";
+import {
+  RotateCw,
+  MapPin,
+  Sparkles,
+  Mail,
+  Phone,
+  CheckCircle2,
+  Compass,
+  Crosshair,
+} from "lucide-react";
 import { cvData } from "@/data/cvData";
 import { TiltCard } from "./TiltCard";
 import { ProtectedImage } from "./ProtectedImage";
+import type { MobileGyroState } from "@/hooks/useMobileGyro";
+
+interface HeroIdCardProps {
+  gyro?: MobileGyroState;
+}
 
 /**
- * Interactive 3D Glassmorphism Flip ID Pass Card with protected portrait.
+ * Interactive 3D Glassmorphism Flip ID Pass Card with protected portrait and mobile gyro tilt.
  */
-export function HeroIdCard() {
+export function HeroIdCard({ gyro }: HeroIdCardProps) {
   const [flipped, setFlipped] = useState(false);
   const [imgError, setImgError] = useState(false);
   const { profile, certificates } = cvData;
+
+  const gyroActive = gyro?.status === "active";
+  const showGyroControl =
+    Boolean(gyro?.isMobile) &&
+    gyro?.status !== "unsupported" &&
+    gyro?.status !== "checking";
 
   const cardPhoto = profile.outdoorPortraitImage || profile.avatarImage;
   const hasAvatar = Boolean(cardPhoto) && !imgError;
@@ -27,7 +47,9 @@ export function HeroIdCard() {
       </div>
 
       <TiltCard
-        maxTilt={9}
+        maxTilt={gyroActive ? 13 : 9}
+        gyroActive={gyroActive}
+        gyroVectorRef={gyro?.vectorRef}
         glowColor="rgba(34, 211, 238, 0.25)"
         className="mt-1 rounded-[1.85rem] border border-white/25 bg-gradient-to-br from-white/[0.14] via-slate-900/65 to-cyan-950/50 shadow-[0_24px_65px_-12px_rgba(6,182,212,0.28),0_18px_40px_-15px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.38)] backdrop-blur-md"
       >
@@ -138,6 +160,77 @@ export function HeroIdCard() {
                   @SHADIQZX
                 </span>
               </div>
+
+              {showGyroControl && gyro && (
+                <div className="mt-3">
+                  {gyro.status === "needs-permission" && (
+                    <button
+                      type="button"
+                      onClick={() => void gyro.requestPermissionAndStart()}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-300/45 bg-cyan-400/15 px-3 py-2 text-[11px] font-semibold text-cyan-100 transition hover:bg-cyan-400/25 active:scale-[0.98]"
+                    >
+                      <Compass className="h-3.5 w-3.5 text-cyan-300" />
+                      <span>Aktifkan Sensor Gyro 3D</span>
+                    </button>
+                  )}
+
+                  {gyro.status === "active" && (
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-cyan-300/35 bg-cyan-400/10 px-3 py-2 text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-cyan-200">
+                        <Compass className="h-3.5 w-3.5 text-cyan-300" />
+                        <span>Gyro 3D Aktif</span>
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={gyro.calibrate}
+                          title="Reset titik tengah sudut HP"
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-white/10 px-2 py-1 text-[10px] font-semibold text-white transition hover:border-amber-300/60 hover:text-amber-200 active:scale-95"
+                        >
+                          <Crosshair className="h-3 w-3" />
+                          <span>Kalibrasi</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={gyro.toggleGyro}
+                          className="rounded-lg border border-cyan-300/45 bg-cyan-400/20 px-2 py-1 text-[10px] font-bold text-cyan-100 transition hover:bg-cyan-400/30 active:scale-95"
+                        >
+                          ON
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {gyro.status === "paused" && (
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-slate-300">
+                        <Compass className="h-3.5 w-3.5 text-slate-400" />
+                        <span>Gyro 3D Dijeda</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={gyro.toggleGyro}
+                        className="rounded-lg border border-white/25 bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white transition hover:border-cyan-300/60 hover:text-cyan-200 active:scale-95"
+                      >
+                        Aktifkan
+                      </button>
+                    </div>
+                  )}
+
+                  {gyro.status === "denied" && (
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-300/35 bg-amber-400/10 px-3 py-2 text-[10px] text-amber-100">
+                      <span>Izin sensor gerak ditolak browser.</span>
+                      <button
+                        type="button"
+                        onClick={() => void gyro.requestPermissionAndStart()}
+                        className="shrink-0 rounded-lg border border-amber-300/50 bg-amber-400/20 px-2 py-1 font-semibold text-amber-200"
+                      >
+                        Coba Lagi
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* BACK FACE */}
