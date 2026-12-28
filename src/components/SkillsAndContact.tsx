@@ -34,7 +34,7 @@ export function SkillsSection() {
   return (
     <section
       id="keahlian"
-      className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6"
+      className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6"
     >
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f2b705]/30 bg-[#f2b705]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#f2b705]">
@@ -153,7 +153,7 @@ export function ContactSection() {
   return (
     <section
       id="kontak"
-      className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-6"
+      className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12"
     >
       <div className="rounded-[2rem] border border-white/15 bg-gradient-to-br from-[#142738] via-[#10202e] to-[#0b1620] p-7 shadow-2xl sm:p-10">
         <div className="grid gap-10 lg:grid-cols-12">

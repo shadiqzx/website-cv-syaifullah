@@ -37,7 +37,7 @@ export function CertificatesSection() {
   return (
     <section
       id="sertifikat"
-      className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6"
+      className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12"
     >
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>

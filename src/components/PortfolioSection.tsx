@@ -27,7 +27,7 @@ export function PortfolioSection() {
       : cvData.projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="karya" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="karya" className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#f2b705]/30 bg-[#f2b705]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#f2b705]">

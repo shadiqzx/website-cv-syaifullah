@@ -15,7 +15,7 @@ export function AboutSection() {
   const { profile, highlights, galleryPhotos } = cvData;
 
   return (
-    <section id="tentang" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="tentang" className="relative mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6 sm:pt-10">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -168,7 +168,7 @@ export function TimelineSection() {
   return (
     <section
       id="pengalaman"
-      className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6"
+      className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12"
     >
       <motion.div
         initial="hidden"

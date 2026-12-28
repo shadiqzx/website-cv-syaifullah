@@ -1,59 +1,140 @@
 "use client";
 
-import React, { useState } from "react";
-import { Menu, X, Printer, Box, FileText } from "lucide-react";
+import React from "react";
+import {
+  Printer,
+  Box,
+  FileText,
+  Home,
+  User,
+  Briefcase,
+  FolderKanban,
+  Award,
+  Mail,
+} from "lucide-react";
 import { cvData } from "@/data/cvData";
 
+export type MenuId =
+  | "beranda"
+  | "profil"
+  | "karir"
+  | "karya"
+  | "sertifikat"
+  | "kontak";
+
+export const MENU_ITEMS: {
+  id: MenuId;
+  label: string;
+  mobileLabel: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  {
+    id: "beranda",
+    label: "Beranda",
+    mobileLabel: "Beranda",
+    description: "Hero 3D & Ringkasan",
+    icon: Home,
+  },
+  {
+    id: "profil",
+    label: "Profil & Skill",
+    mobileLabel: "Profil",
+    description: "Tentang, Foto & Keahlian",
+    icon: User,
+  },
+  {
+    id: "karir",
+    label: "Karir & Studi",
+    mobileLabel: "Karir",
+    description: "Pengalaman & Pendidikan",
+    icon: Briefcase,
+  },
+  {
+    id: "karya",
+    label: "Karya",
+    mobileLabel: "Karya",
+    description: "E-KASRT, YouTube & Web",
+    icon: FolderKanban,
+  },
+  {
+    id: "sertifikat",
+    label: "Sertifikat",
+    mobileLabel: "Sertifikat",
+    description: "8 Sertifikat & Prestasi",
+    icon: Award,
+  },
+  {
+    id: "kontak",
+    label: "Kontak",
+    mobileLabel: "Kontak",
+    description: "WhatsApp, Email & Sosmed",
+    icon: Mail,
+  },
+];
+
 interface NavbarProps {
+  activeMenu: MenuId;
+  onSelectMenu: (menu: MenuId) => void;
   quickCvMode: boolean;
   onToggleQuickCv: () => void;
 }
 
-const navLinks = [
-  { href: "#tentang", label: "Tentang" },
-  { href: "#pengalaman", label: "Pengalaman" },
-  { href: "#karya", label: "Karya" },
-  { href: "#sertifikat", label: "Sertifikat" },
-  { href: "#keahlian", label: "Keahlian" },
-  { href: "#kontak", label: "Kontak" },
-];
-
-export function Navbar({ quickCvMode, onToggleQuickCv }: NavbarProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+export function Navbar({
+  activeMenu,
+  onSelectMenu,
+  quickCvMode,
+  onToggleQuickCv,
+}: NavbarProps) {
   const handlePrint = () => {
     window.print();
   };
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-white/10 bg-[#0b1620]/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        <a
-          href="#"
-          className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap font-[family-name:var(--font-space)] text-lg font-bold tracking-tight"
+    <header className="no-print sticky top-0 z-50 border-b border-white/10 bg-[#0b1620]/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <button
+          type="button"
+          onClick={() => {
+            if (quickCvMode) onToggleQuickCv();
+            onSelectMenu("beranda");
+          }}
+          className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-left font-[family-name:var(--font-space)] text-lg font-bold tracking-tight"
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f2b705] to-[#d99b00] text-sm font-extrabold text-[#0b1620] shadow-md transition group-hover:scale-105">
             {cvData.profile.brandMark}
           </span>
-          <span className="hidden text-[#faf6ee] sm:inline lg:hidden xl:inline">
+          <span className="text-sm text-[#faf6ee] sm:text-base lg:hidden xl:inline">
             {cvData.profile.fullName}
           </span>
-          <span className="hidden text-[#faf6ee] lg:inline xl:hidden">
+          <span className="hidden text-base text-[#faf6ee] lg:inline xl:hidden">
             {cvData.profile.shortName}
           </span>
-        </a>
+        </button>
 
         {!quickCvMode && (
-          <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-[#9fb4c7] transition hover:text-[#f2b705]"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav
+            aria-label="Menu utama"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/10 bg-[#122332]/70 p-1 lg:flex"
+          >
+            {MENU_ITEMS.map((item) => {
+              const isActive = activeMenu === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectMenu(item.id)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    isActive
+                      ? "bg-[#f2b705] text-[#0b1620] shadow-sm"
+                      : "text-[#9fb4c7] hover:bg-white/5 hover:text-[#faf6ee]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
         )}
 
@@ -70,12 +151,13 @@ export function Navbar({ quickCvMode, onToggleQuickCv }: NavbarProps) {
             {quickCvMode ? (
               <>
                 <Box className="h-3.5 w-3.5 shrink-0" />
-                Mode 3D Studio
+                <span>Mode 3D</span>
               </>
             ) : (
               <>
                 <FileText className="h-3.5 w-3.5 shrink-0" />
-                Mode HR Ringkas
+                <span className="hidden sm:inline">Mode HR Ringkas</span>
+                <span className="sm:hidden">Mode HR</span>
               </>
             )}
           </button>
@@ -83,49 +165,54 @@ export function Navbar({ quickCvMode, onToggleQuickCv }: NavbarProps) {
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#f2b705] px-3.5 py-2 text-xs font-bold text-[#0b1620] shadow-lg shadow-[#f2b705]/15 transition hover:bg-[#ffc61a]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#f2b705] px-3 py-2 text-xs font-bold text-[#0b1620] shadow-lg shadow-[#f2b705]/15 transition hover:bg-[#ffc61a]"
           >
             <Printer className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline lg:hidden xl:inline">
-              Cetak / Simpan PDF
-            </span>
-            <span className="sm:hidden lg:inline xl:hidden">PDF</span>
+            <span className="hidden xl:inline">Cetak / Simpan PDF</span>
+            <span className="xl:hidden">PDF</span>
           </button>
-
-          {!quickCvMode && (
-            <button
-              type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label="Toggle menu navigasi"
-              className="rounded-xl border border-white/15 p-2 text-[#faf6ee] lg:hidden"
-            >
-              {menuOpen ? (
-                <X className="h-4 w-4" />
-              ) : (
-                <Menu className="h-4 w-4" />
-              )}
-            </button>
-          )}
         </div>
       </div>
-
-      {/* Mobile & Tablet Nav Drawer */}
-      {!quickCvMode && menuOpen && (
-        <div className="border-t border-white/10 bg-[#0e1c28] px-4 py-4 lg:hidden">
-          <div className="grid grid-cols-2 gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-medium text-[#faf6ee] hover:border-[#f2b705]/40 hover:text-[#f2b705]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
     </header>
+  );
+}
+
+interface MobileBottomNavProps {
+  activeMenu: MenuId;
+  onSelectMenu: (menu: MenuId) => void;
+}
+
+export function MobileBottomNav({
+  activeMenu,
+  onSelectMenu,
+}: MobileBottomNavProps) {
+  return (
+    <nav
+      aria-label="Navigasi menu mobile"
+      className="no-print fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-[#0b1620]/95 px-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl lg:hidden"
+    >
+      <div className="mx-auto grid max-w-lg grid-cols-6 gap-1">
+        {MENU_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeMenu === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onSelectMenu(item.id)}
+              aria-current={isActive ? "page" : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition ${
+                isActive
+                  ? "bg-[#f2b705]/15 text-[#f2b705]"
+                  : "text-[#9fb4c7] hover:text-[#faf6ee]"
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{item.mobileLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
   );
 }
